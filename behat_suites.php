@@ -88,7 +88,7 @@ return (new Config())
                 UserSettingsContext::class,
                 UserProfileContext::class
             )
-            ->withPaths('%paths.base%/vendor/ibexa/admin-ui/features/standard')
+            ->withPaths('%paths.base%/vendor/se7enxweb/admin-ui/features/standard')
             ->withFilter(new TagFilter('~@broken')))
         ->withSuite((new Suite('personas'))
             ->withContexts(
@@ -104,7 +104,7 @@ return (new Config())
                 UDWContext::class,
                 UserPreferencesContext::class
             )
-            ->withPaths('%paths.base%/vendor/ibexa/admin-ui/features/personas'))
+            ->withPaths('%paths.base%/vendor/se7enxweb/admin-ui/features/personas'))
         ->withSuite((new Suite('admin-ui-full'))
             ->withContexts(
                 ContentContext::class,
@@ -139,4 +139,4 @@ return (new Config())
                 UserSettingsContext::class,
                 UserProfileContext::class
             )
-            ->withPaths('%paths.base%/vendor/ibexa/admin-ui/features/')));
+            ->withPaths('%paths.base%/vendor/se7enxweb/admin-ui/features/')));

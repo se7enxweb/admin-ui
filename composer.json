@@ -1,10 +1,11 @@
 {
-    "name": "ibexa/admin-ui",
+    "name": "se7enxweb/admin-ui",
     "license": "(GPL-2.0-only or proprietary)",
     "type": "project",
     "description": "Ibexa Admin Ui",
     "replace": {
-        "ezsystems/ezplatform-admin-ui": "*"
+        "ezsystems/ezplatform-admin-ui": "*",
+        "ibexa/admin-ui": "*"
     },
     "autoload": {
         "psr-4": {
@@ -22,7 +23,7 @@
         }
     },
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "ext-json": "*",
         "babdev/pagerfanta-bundle": "^4.8",
         "ibexa/content-forms": "~6.0.x-dev",

@@ -8,6 +8,7 @@ on:
 
 jobs:
     admin-ui-cohesivo:
+        if: github.repository_owner == 'ibexa'
         name: "AdminUI-Cohesivo"
         uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
         secrets: inherit
@@ -20,6 +21,7 @@ jobs:
             test-suite: '--profile=browser --suite=admin-ui-full --tags=@IbexaExperience,@IbexaCommerce'
             job-count: 2
     page-builder:
+        if: github.repository_owner == 'ibexa'
         name: "Basic Page Builder tests"
         uses: ibexa/gh-workflows/.github/workflows/behat-ddev.yml@main
         secrets: inherit

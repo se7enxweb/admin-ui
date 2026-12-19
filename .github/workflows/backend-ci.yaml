@@ -130,6 +130,7 @@ jobs:
             DATABASE_URL: "pgsql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/testdb?server_version=10"
 
   integration-tests-mysql:
+    if: github.repository_owner == 'ibexa'
     name: MySQL integration tests (${{ matrix.php }}${{ !matrix.schema_builder_event && ', Doctrine Migrations' || '' }})
     needs: tests
 

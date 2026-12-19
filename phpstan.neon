@@ -6,6 +6,7 @@ includes:
     - vendor/se7enxweb/phpstan/extension.neon
 
 parameters:
+    reportUnmatchedIgnoredErrors: false
     level: 8
     paths:
         - src

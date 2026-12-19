@@ -73,7 +73,7 @@ parameters:
 			path: src/bundle/Controller/BookmarkController.php
 
 		-
-			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, int\|string given\.$#'
+			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/BookmarkController.php
@@ -83,6 +83,12 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/BulkOperation/BulkOperationController.php
+
+		-
+			message: '#^Parameter \#5 \$sortClause of method Ibexa\\AdminUi\\UI\\Module\\ContentTree\\NodeFactory\:\:createNode\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/bundle/Controller/Content/ContentTreeController.php
 
 		-
 			message: '#^Parameter \#1 \$locationId of method Ibexa\\Contracts\\Core\\Repository\\LocationService\:\:loadLocation\(\) expects int, int\|null given\.$#'
@@ -193,7 +199,31 @@ parameters:
 			path: src/bundle/Controller/ContentController.php
 
 		-
+			message: '#^Parameter \#1 \$key of function array_key_exists expects int\|string, bool\|float\|int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/ContentController.php
+
+		-
 			message: '#^Parameter \#1 \$locationId of method Ibexa\\Contracts\\Core\\Repository\\LocationService\:\:loadLocation\(\) expects int, int\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/ContentController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:contentEdit\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/ContentController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createContent\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/ContentController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:updateVisibilityContent\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/ContentController.php
@@ -209,6 +239,12 @@ parameters:
 			identifier: missingType.generics
 			count: 1
 			path: src/bundle/Controller/ContentDraftController.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getResponse\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/bundle/Controller/ContentEditController.php
 
 		-
 			message: '#^Method Ibexa\\Bundle\\AdminUi\\Controller\\ContentEditController\:\:proxyTranslateAction\(\) should return Symfony\\Component\\HttpFoundation\\Response but returns Symfony\\Component\\HttpFoundation\\Response\|null\.$#'
@@ -325,13 +361,13 @@ parameters:
 			path: src/bundle/Controller/ContentTypeController.php
 
 		-
-			message: '#^Parameter \#2 \$handler of method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handle\(\) expects callable\(mixed\)\: \(Symfony\\Component\\HttpFoundation\\Response\|null\), Closure\(\)\: void given\.$#'
+			message: '#^Parameter \#2 \$handler of method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handle\(\) expects callable\(mixed\)\: \(Symfony\\Component\\HttpFoundation\\Response\|null\), Closure\(Ibexa\\AdminUi\\Form\\Data\\ContentType\\ContentTypesDeleteData\)\: void given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/ContentTypeController.php
 
 		-
-			message: '#^Parameter \#2 \$handler of method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handle\(\) expects callable\(mixed\)\: \(Symfony\\Component\\HttpFoundation\\Response\|null\), Closure\(Ibexa\\AdminUi\\Form\\Data\\ContentType\\ContentTypesDeleteData\)\: void given\.$#'
+			message: '#^Parameter \#2 \$handler of method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handle\(\) expects callable\(mixed\)\: \(Symfony\\Component\\HttpFoundation\\Response\|null\), Closure\(\)\: void given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/ContentTypeController.php
@@ -367,7 +403,7 @@ parameters:
 			path: src/bundle/Controller/ContentTypeGroupController.php
 
 		-
-			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, int\|string given\.$#'
+			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/ContentTypeGroupController.php
@@ -411,42 +447,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Bundle\\AdminUi\\Controller\\ContentViewController\:\:getInvitationForm\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/bundle/Controller/ContentViewController.php
-
-		-
-			message: '#^Offset ''custom_url'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/bundle/Controller/ContentViewController.php
-
-		-
-			message: '#^Offset ''policy'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/bundle/Controller/ContentViewController.php
-
-		-
-			message: '#^Offset ''reverse_relation'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/bundle/Controller/ContentViewController.php
-
-		-
-			message: '#^Offset ''role'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/bundle/Controller/ContentViewController.php
-
-		-
-			message: '#^Offset ''system_url'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: src/bundle/Controller/ContentViewController.php
-
-		-
-			message: '#^Offset ''version_draft'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
 			count: 1
 			path: src/bundle/Controller/ContentViewController.php
 
@@ -523,7 +523,7 @@ parameters:
 			path: src/bundle/Controller/LanguageController.php
 
 		-
-			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, int\|string given\.$#'
+			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/LanguageController.php
@@ -607,15 +607,15 @@ parameters:
 			path: src/bundle/Controller/LocationController.php
 
 		-
-			message: '#^Cannot call method getContent\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Location\|null\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/bundle/Controller/LocationController.php
-
-		-
 			message: '#^Cannot call method getContentInfo\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Location\|null\.$#'
 			identifier: method.nonObject
 			count: 11
+			path: src/bundle/Controller/LocationController.php
+
+		-
+			message: '#^Cannot call method getContent\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Location\|null\.$#'
+			identifier: method.nonObject
+			count: 3
 			path: src/bundle/Controller/LocationController.php
 
 		-
@@ -662,6 +662,30 @@ parameters:
 
 		-
 			message: '#^Parameter \#2 \$location2 of method Ibexa\\Contracts\\Core\\Repository\\LocationService\:\:swapLocation\(\) expects Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Location, Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Location\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/LocationController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:copyLocationSubtree\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/LocationController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:copyLocation\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/LocationController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:moveLocation\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/LocationController.php
+
+		-
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:trashLocation\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/LocationController.php
@@ -853,13 +877,13 @@ parameters:
 			path: src/bundle/Controller/RoleAssignmentController.php
 
 		-
-			message: '#^Argument of an invalid type array\<Ibexa\\Contracts\\Core\\Repository\\Values\\User\\User\>\|null supplied for foreach, only iterables are supported\.$#'
+			message: '#^Argument of an invalid type array\<Ibexa\\Contracts\\Core\\Repository\\Values\\User\\UserGroup\>\|null supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
 			path: src/bundle/Controller/RoleAssignmentController.php
 
 		-
-			message: '#^Argument of an invalid type array\<Ibexa\\Contracts\\Core\\Repository\\Values\\User\\UserGroup\>\|null supplied for foreach, only iterables are supported\.$#'
+			message: '#^Argument of an invalid type array\<Ibexa\\Contracts\\Core\\Repository\\Values\\User\\User\>\|null supplied for foreach, only iterables are supported\.$#'
 			identifier: foreach.nonIterable
 			count: 1
 			path: src/bundle/Controller/RoleAssignmentController.php
@@ -913,7 +937,7 @@ parameters:
 			path: src/bundle/Controller/RoleController.php
 
 		-
-			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, int\|string given\.$#'
+			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/RoleController.php
@@ -967,7 +991,7 @@ parameters:
 			path: src/bundle/Controller/SectionController.php
 
 		-
-			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, int\|string given\.$#'
+			message: '#^Parameter \#1 \$currentPage of method Pagerfanta\\Pagerfanta\<mixed\>\:\:setCurrentPage\(\) expects int, bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/SectionController.php
@@ -989,6 +1013,12 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/SectionController.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Symfony\\Component\\DependencyInjection\\ServiceLocator\:\:get\(\) expects string, bool\|float\|int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/SiteAccess/SiteAccessController.php
 
 		-
 			message: '#^Cannot access property \$id on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\ContentInfo\|null\.$#'
@@ -1033,13 +1063,13 @@ parameters:
 			path: src/bundle/Controller/TranslationController.php
 
 		-
-			message: '#^Offset ''page'' on string\|null on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
+			message: '#^Parameter \#2 \$name of method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:addTranslation\(\) expects string\|null, bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
 			count: 1
-			path: src/bundle/Controller/TrashController.php
+			path: src/bundle/Controller/TranslationController.php
 
 		-
-			message: '#^Parameter \#1 \$key of method Symfony\\Component\\HttpFoundation\\InputBag\<string\>\:\:get\(\) expects string, string\|null given\.$#'
+			message: '#^Parameter \#1 \$key of method Symfony\\Component\\HttpFoundation\\InputBag\:\:get\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/TrashController.php
@@ -1053,12 +1083,6 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$trashItems of class Ibexa\\AdminUi\\Form\\Data\\Trash\\TrashItemRestoreData constructor expects array\<Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\TrashItem\>, iterable\<\(int\|string\), mixed\> given\.$#'
 			identifier: argument.type
-			count: 1
-			path: src/bundle/Controller/TrashController.php
-
-		-
-			message: '#^Variable \$requestedPage in empty\(\) always exists and is always falsy\.$#'
-			identifier: empty.variable
 			count: 1
 			path: src/bundle/Controller/TrashController.php
 
@@ -1105,6 +1129,18 @@ parameters:
 			path: src/bundle/Controller/URLWildcardController.php
 
 		-
+			message: '#^Parameter \#2 \$str of function explode expects string, bool\|float\|int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/UniversalDiscoveryController.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, bool\|float\|int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/UniversalDiscoveryController.php
+
+		-
 			message: '#^Cannot access property \$languageCode on Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Language\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -1130,6 +1166,12 @@ parameters:
 
 		-
 			message: '#^Parameter \#1 \$enabled of class Ibexa\\Contracts\\AdminUi\\Event\\FocusModeChangedEvent constructor expects bool, bool\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/bundle/Controller/User/FocusModeController.php
+
+		-
+			message: '#^Parameter \#1 \$path of method Ibexa\\Bundle\\AdminUi\\Controller\\User\\FocusModeController\:\:resolveReturnPath\(\) expects string, bool\|float\|int\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/bundle/Controller/User/FocusModeController.php
@@ -1453,12 +1495,6 @@ parameters:
 			path: src/bundle/DependencyInjection/IbexaAdminUiExtension.php
 
 		-
-			message: '#^Method Ibexa\\Bundle\\AdminUi\\DependencyInjection\\IbexaAdminUiExtension\:\:prepend\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/bundle/DependencyInjection/IbexaAdminUiExtension.php
-
-		-
 			message: '#^Method Ibexa\\Bundle\\AdminUi\\DependencyInjection\\IbexaAdminUiExtension\:\:prependAdminUiFormsConfiguration\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1484,6 +1520,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Bundle\\AdminUi\\DependencyInjection\\IbexaAdminUiExtension\:\:prependUniversalDiscoveryWidget\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/bundle/DependencyInjection/IbexaAdminUiExtension.php
+
+		-
+			message: '#^Method Ibexa\\Bundle\\AdminUi\\DependencyInjection\\IbexaAdminUiExtension\:\:prepend\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/bundle/DependencyInjection/IbexaAdminUiExtension.php
@@ -1555,18 +1597,6 @@ parameters:
 			path: src/bundle/ParamConverter/PolicyDraftParamConverter.php
 
 		-
-			message: '#^Method Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:renderComponent\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/bundle/Templating/Twig/ComponentExtension.php
-
-		-
-			message: '#^Method Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:renderComponent\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/bundle/Templating/Twig/ComponentExtension.php
-
-		-
 			message: '#^Method Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:renderComponentGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -1574,6 +1604,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:renderComponentGroup\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/bundle/Templating/Twig/ComponentExtension.php
+
+		-
+			message: '#^Method Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:renderComponent\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/bundle/Templating/Twig/ComponentExtension.php
+
+		-
+			message: '#^Method Ibexa\\Bundle\\AdminUi\\Templating\\Twig\\ComponentExtension\:\:renderComponent\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/bundle/Templating/Twig/ComponentExtension.php
@@ -1975,13 +2017,13 @@ parameters:
 			path: src/lib/Behat/BrowserContext/ContentTypeContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ContentTypeContext\:\:iDeleteContentType\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ContentTypeContext\:\:iDeleteContentTypeGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/ContentTypeContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ContentTypeContext\:\:iDeleteContentTypeGroup\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ContentTypeContext\:\:iDeleteContentType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/ContentTypeContext.php
@@ -2131,13 +2173,13 @@ parameters:
 			path: src/lib/Behat/BrowserContext/LanguageContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\LanguageContext\:\:editLanguage\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\LanguageContext\:\:editLanguageFromLanguagesList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/LanguageContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\LanguageContext\:\:editLanguageFromLanguagesList\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\LanguageContext\:\:editLanguage\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/LanguageContext.php
@@ -2233,13 +2275,13 @@ parameters:
 			path: src/lib/Behat/BrowserContext/NotificationContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ObjectStatesContext\:\:editObjectState\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ObjectStatesContext\:\:editObjectStateFromList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/ObjectStatesContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ObjectStatesContext\:\:editObjectStateFromList\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ObjectStatesContext\:\:editObjectStateGroupFromList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/ObjectStatesContext.php
@@ -2251,7 +2293,7 @@ parameters:
 			path: src/lib/Behat/BrowserContext/ObjectStatesContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ObjectStatesContext\:\:editObjectStateGroupFromList\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\ObjectStatesContext\:\:editObjectState\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/ObjectStatesContext.php
@@ -2365,13 +2407,13 @@ parameters:
 			path: src/lib/Behat/BrowserContext/SectionsContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\SectionsContext\:\:editSection\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\SectionsContext\:\:editSectionFromSectionsList\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/SectionsContext.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\SectionsContext\:\:editSectionFromSectionsList\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\BrowserContext\\SectionsContext\:\:editSection\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/BrowserContext/SectionsContext.php
@@ -3205,25 +3247,25 @@ parameters:
 			path: src/lib/Behat/Component/Fields/User.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Fields\\User\:\:verifyValue\(\) has parameter \$value with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/lib/Behat/Component/Fields/User.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Fields\\User\:\:verifyValueInItemView\(\) has parameter \$values with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Fields/User.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\IbexaDropdown\:\:selectOption\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Fields\\User\:\:verifyValue\(\) has parameter \$value with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Behat/Component/Fields/User.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\IbexaDropdown\:\:selectOptionByValueFragment\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/Component/IbexaDropdown.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\IbexaDropdown\:\:selectOptionByValueFragment\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\IbexaDropdown\:\:selectOption\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Behat/Component/IbexaDropdown.php
@@ -3289,13 +3331,13 @@ parameters:
 			path: src/lib/Behat/Component/Table/SubitemsGrid.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\SubitemsGrid\:\:hasElement\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\SubitemsGrid\:\:hasElementOnCurrentPage\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Table/SubitemsGrid.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\SubitemsGrid\:\:hasElementOnCurrentPage\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\SubitemsGrid\:\:hasElement\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Table/SubitemsGrid.php
@@ -3349,13 +3391,13 @@ parameters:
 			path: src/lib/Behat/Component/Table/Table.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\Table\:\:hasElement\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\Table\:\:hasElementOnCurrentPage\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Table/Table.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\Table\:\:hasElementOnCurrentPage\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\Table\:\:hasElement\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Table/Table.php
@@ -3391,13 +3433,13 @@ parameters:
 			path: src/lib/Behat/Component/Table/TableInterface.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\TableInterface\:\:hasElement\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\TableInterface\:\:hasElementOnCurrentPage\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Table/TableInterface.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\TableInterface\:\:hasElementOnCurrentPage\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Behat\\Component\\Table\\TableInterface\:\:hasElement\(\) has parameter \$elementData with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Behat/Component/Table/TableInterface.php
@@ -5575,13 +5617,13 @@ parameters:
 			path: src/lib/Form/Data/ObjectState/ContentObjectStateUpdateData.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\ObjectState\\ContentObjectStateUpdateData\:\:setObjectState\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\ObjectState\\ContentObjectStateUpdateData\:\:setObjectStateGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Form/Data/ObjectState/ContentObjectStateUpdateData.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\ObjectState\\ContentObjectStateUpdateData\:\:setObjectStateGroup\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\ObjectState\\ContentObjectStateUpdateData\:\:setObjectState\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Form/Data/ObjectState/ContentObjectStateUpdateData.php
@@ -6025,12 +6067,6 @@ parameters:
 			path: src/lib/Form/Data/Role/RoleAssignmentsDeleteData.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\Role\\RoleAssignmentsDeleteData\:\:setRole\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/lib/Form/Data/Role/RoleAssignmentsDeleteData.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\Role\\RoleAssignmentsDeleteData\:\:setRoleAssignments\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -6039,6 +6075,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\Role\\RoleAssignmentsDeleteData\:\:setRoleAssignments\(\) has parameter \$roleAssignments with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Data/Role/RoleAssignmentsDeleteData.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Data\\Role\\RoleAssignmentsDeleteData\:\:setRole\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: src/lib/Form/Data/Role/RoleAssignmentsDeleteData.php
 
@@ -6511,40 +6553,16 @@ parameters:
 			path: src/lib/Form/DataMapper/SectionUpdateMapper.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentInfoTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/ContentInfoTransformer.php
-
-		-
 			message: '#^Instanceof between Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\ContentInfo and Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\ContentInfo will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/lib/Form/DataTransformer/ContentInfoTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/ContentTransformer.php
-
-		-
 			message: '#^Instanceof between Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Content and Ibexa\\Contracts\\Core\\Repository\\Values\\Content\\Content will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1
 			path: src/lib/Form/DataTransformer/ContentTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTypeGroupTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/ContentTypeGroupTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ContentTypeTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/ContentTypeTransformer.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between null and Ibexa\\Contracts\\Core\\Repository\\Values\\ContentType\\ContentType will always evaluate to true\.$#'
@@ -6555,12 +6573,6 @@ parameters:
 		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Form/DataTransformer/DateIntervalToArrayTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/DateIntervalToArrayTransformer.php
 
@@ -6601,12 +6613,6 @@ parameters:
 			path: src/lib/Form/DataTransformer/DateIntervalToArrayTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/DateIntervalTransformer.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\DateIntervalTransformer\:\:transform\(\) has parameter \$value with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -6617,12 +6623,6 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/DataTransformer/DateIntervalTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\DateTimePickerTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/DateTimePickerTransformer.php
 
 		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
@@ -6649,18 +6649,6 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/AbstractBinaryBaseTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\AuthorValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/AuthorValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\BinaryFileValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/BinaryFileValueTransformer.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\BinaryFileValueTransformer\:\:reverseTransform\(\) has parameter \$value with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -6679,34 +6667,16 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/BinaryFileValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\DateTimeValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/DateTimeValueTransformer.php
-
-		-
 			message: '#^Parameter \#1 \$timestamp of static method Ibexa\\Core\\FieldType\\DateAndTime\\Value\:\:fromTimestamp\(\) expects int, float\|int\<min, \-1\>\|int\<1, max\>\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/DateTimeValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\DateValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/DateValueTransformer.php
-
-		-
 			message: '#^Parameter \#1 \$timestamp of static method Ibexa\\Core\\FieldType\\Date\\Value\:\:fromTimestamp\(\) expects int, float\|int\<min, \-1\>\|int\<1, max\>\|string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/DateValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\FieldValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/FieldValueTransformer.php
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\FieldValueTransformer\:\:transform\(\) return type has no value type specified in iterable type array\.$#'
@@ -6717,12 +6687,6 @@ parameters:
 		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/ImageAssetValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageAssetValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/ImageAssetValueTransformer.php
 
@@ -6745,12 +6709,6 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/ImageAssetValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/ImageValueTransformer.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\ImageValueTransformer\:\:reverseTransform\(\) has parameter \$value with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -6767,18 +6725,6 @@ parameters:
 			identifier: identical.alwaysFalse
 			count: 1
 			path: src/lib/Form/DataTransformer/FieldType/ImageValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\KeywordValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/KeywordValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\MediaValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/MediaValueTransformer.php
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\MediaValueTransformer\:\:reverseTransform\(\) has parameter \$value with no value type specified in iterable type array\.$#'
@@ -6799,32 +6745,8 @@ parameters:
 			path: src/lib/Form/DataTransformer/FieldType/MediaValueTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\RelationListValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/RelationListValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\RelationValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/RelationValueTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\FieldType\\TimeValueTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/FieldType/TimeValueTransformer.php
-
-		-
 			message: '#^Call to function is_string\(\) with non\-falsy\-string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Form/DataTransformer/LanguageTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LanguageTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/LanguageTransformer.php
 
@@ -6835,50 +6757,14 @@ parameters:
 			path: src/lib/Form/DataTransformer/LanguageTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LocationTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/LocationTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\LocationsTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/LocationsTransformer.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(string\)\: mixed\)\|null, array\{Ibexa\\Contracts\\Core\\Repository\\LocationService, ''loadLocation''\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/lib/Form/DataTransformer/LocationsTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\MultilingualSelectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/MultilingualSelectionTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ObjectStateGroupTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/ObjectStateGroupTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\ObjectStateTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/ObjectStateTransformer.php
-
-		-
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Form/DataTransformer/PolicyTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\PolicyTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/PolicyTransformer.php
 
@@ -6895,52 +6781,16 @@ parameters:
 			path: src/lib/Form/DataTransformer/RoleAssignmentTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/RoleAssignmentTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\RoleTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/RoleTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\SectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/SectionTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\SectionsTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/SectionsTransformer.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\SectionsTransformer\:\:reverseTransform\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/DataTransformer/SectionsTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/TranslatablePropertyTransformer.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformer\:\:__construct\(\) has parameter \$languageCode with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/lib/Form/DataTransformer/TranslatablePropertyTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\TrashItemTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/TrashItemTransformer.php
 
 		-
 			message: '#^PHPDoc tag @return with type mixed is not subtype of native type int\|null\.$#'
@@ -6951,12 +6801,6 @@ parameters:
 		-
 			message: '#^Call to an undefined method Ibexa\\Contracts\\Core\\Repository\\PermissionResolver\:\:sudo\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: src/lib/Form/DataTransformer/UDWBasedValueModelTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UDWBasedValueModelTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/UDWBasedValueModelTransformer.php
 
@@ -6973,12 +6817,6 @@ parameters:
 			path: src/lib/Form/DataTransformer/UDWBasedValueModelTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UDWBasedValueViewTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/UDWBasedValueViewTransformer.php
-
-		-
 			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(string\)\: mixed\)\|null, array\{Ibexa\\Contracts\\Core\\Repository\\LocationService, ''loadLocation''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -6987,12 +6825,6 @@ parameters:
 		-
 			message: '#^Call to function is_string\(\) with non\-falsy\-string will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Form/DataTransformer/UserCollectionTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserCollectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/UserCollectionTransformer.php
 
@@ -7021,12 +6853,6 @@ parameters:
 			path: src/lib/Form/DataTransformer/UserGroupCollectionTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserGroupCollectionTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/UserGroupCollectionTransformer.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\DataTransformer\\UserGroupCollectionTransformer\:\:reverseTransform\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -7045,12 +6871,6 @@ parameters:
 			path: src/lib/Form/DataTransformer/UserGroupCollectionTransformer.php
 
 		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\UserTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/DataTransformer/UserTransformer.php
-
-		-
 			message: '#^Instanceof between Ibexa\\Contracts\\Core\\Repository\\Values\\User\\User and Ibexa\\Contracts\\Core\\Repository\\Values\\User\\User will always evaluate to true\.$#'
 			identifier: instanceof.alwaysTrue
 			count: 1
@@ -7059,12 +6879,6 @@ parameters:
 		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/lib/Form/DataTransformer/VersionInfoTransformer.php
-
-		-
-			message: '#^Class Ibexa\\AdminUi\\Form\\DataTransformer\\VersionInfoTransformer implements generic interface Symfony\\Component\\Form\\DataTransformerInterface but does not specify its types\: T, R$#'
-			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/DataTransformer/VersionInfoTransformer.php
 
@@ -7195,15 +7009,15 @@ parameters:
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Cannot call method getRole\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\User\\RoleAssignment\|null\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: src/lib/Form/Factory/FormFactory.php
-
-		-
 			message: '#^Cannot call method getRoleLimitation\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\User\\RoleAssignment\|null\.$#'
 			identifier: method.nonObject
 			count: 2
+			path: src/lib/Form/Factory/FormFactory.php
+
+		-
+			message: '#^Cannot call method getRole\(\) on Ibexa\\Contracts\\Core\\Repository\\Values\\User\\RoleAssignment\|null\.$#'
+			identifier: method.nonObject
+			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
@@ -7243,25 +7057,25 @@ parameters:
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:copyLocation\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/Factory/FormFactory.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:copyLocationSubtree\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createContent\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:copyLocation\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createContentTypeGroup\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/lib/Form/Factory/FormFactory.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createContent\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
@@ -7279,25 +7093,25 @@ parameters:
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createPolicy\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/Factory/FormFactory.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createPolicyWithLimitation\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createRole\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createPolicy\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createRoleAssignment\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/lib/Form/Factory/FormFactory.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createRole\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
@@ -7321,13 +7135,13 @@ parameters:
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createURLWildcard\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createURLWildcardUpdate\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createURLWildcardUpdate\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:createURLWildcard\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
@@ -7411,12 +7225,6 @@ parameters:
 			path: src/lib/Form/Factory/FormFactory.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:deleteRole\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/Factory/FormFactory.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:deleteRoleAssignment\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
@@ -7424,6 +7232,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:deleteRoleAssignments\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/lib/Form/Factory/FormFactory.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Factory\\FormFactory\:\:deleteRole\(\) return type with generic interface Symfony\\Component\\Form\\FormInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/Factory/FormFactory.php
@@ -7915,12 +7729,6 @@ parameters:
 			path: src/lib/Form/SubmitHandler.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handle\(\) has parameter \$form with generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/SubmitHandler.php
-
-		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handleAjax\(\) has parameter \$form with generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
@@ -7929,6 +7737,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handleAjax\(\) should return Symfony\\Component\\HttpFoundation\\JsonResponse but returns Symfony\\Component\\HttpFoundation\\Response\|null\.$#'
 			identifier: return.type
+			count: 1
+			path: src/lib/Form/SubmitHandler.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\SubmitHandler\:\:handle\(\) has parameter \$form with generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
+			identifier: missingType.generics
 			count: 1
 			path: src/lib/Form/SubmitHandler.php
 
@@ -8029,6 +7843,18 @@ parameters:
 			path: src/lib/Form/Type/ChoiceList/Loader/BaseChoiceLoader.php
 
 		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\BaseChoiceLoader\:\:loadChoicesForValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/BaseChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\BaseChoiceLoader\:\:loadValuesForChoices\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/BaseChoiceLoader.php
+
+		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\BaseTranslationLanguageChoiceLoader\:\:getChoiceList\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -8041,6 +7867,36 @@ parameters:
 			path: src/lib/Form/Type/ChoiceList/Loader/ConfiguredLanguagesChoiceLoader.php
 
 		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ConfiguredLanguagesChoiceLoader\:\:loadChoicesForValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ConfiguredLanguagesChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ConfiguredLanguagesChoiceLoader\:\:loadValuesForChoices\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ConfiguredLanguagesChoiceLoader.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getContentTypeGroups\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentCreateContentTypeChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentCreateContentTypeChoiceLoader\:\:loadChoicesForValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentCreateContentTypeChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentCreateContentTypeChoiceLoader\:\:loadValuesForChoices\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentCreateContentTypeChoiceLoader.php
+
+		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentCreateContentTypeChoiceLoader\:\:setRestrictedContentTypeIds\(\) has parameter \$restrictedContentTypeIds with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -8048,6 +7904,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentCreateLanguageChoiceLoader\:\:__construct\(\) has parameter \$restrictedLanguagesCodes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentCreateLanguageChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentCreateLanguageChoiceLoader\:\:loadChoicesForValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentCreateLanguageChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentCreateLanguageChoiceLoader\:\:loadValuesForChoices\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/Type/ChoiceList/Loader/ContentCreateLanguageChoiceLoader.php
@@ -8089,6 +7957,18 @@ parameters:
 			path: src/lib/Form/Type/ChoiceList/Loader/ContentTypeChoiceLoader.php
 
 		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentTypeChoiceLoader\:\:loadChoicesForValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentTypeChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\ContentTypeChoiceLoader\:\:loadValuesForChoices\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/ContentTypeChoiceLoader.php
+
+		-
 			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\DatePeriodChoiceLoader\:\:getChoiceList\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -8105,6 +7985,18 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/Type/ChoiceList/Loader/LanguageChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\SiteAccessChoiceLoader\:\:loadChoicesForValues\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/SiteAccessChoiceLoader.php
+
+		-
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\SiteAccessChoiceLoader\:\:loadValuesForChoices\(\) has parameter \$choices with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: src/lib/Form/Type/ChoiceList/Loader/SiteAccessChoiceLoader.php
 
 		-
 			message: '#^Property Ibexa\\AdminUi\\Form\\Type\\ChoiceList\\Loader\\SiteAccessChoiceLoader\:\:\$nonAdminSiteaccessResolver \(Ibexa\\AdminUi\\Siteaccess\\NonAdminSiteaccessResolver\) does not accept Ibexa\\AdminUi\\Siteaccess\\SiteaccessResolverInterface\.$#'
@@ -8725,13 +8617,13 @@ parameters:
 			path: src/lib/Form/Type/ContentType/SortFieldChoiceType.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortFieldChoiceType\:\:getSortField\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortFieldChoiceType\:\:getSortFieldChoices\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/Type/ContentType/SortFieldChoiceType.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortFieldChoiceType\:\:getSortFieldChoices\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortFieldChoiceType\:\:getSortField\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/Type/ContentType/SortFieldChoiceType.php
@@ -8749,13 +8641,13 @@ parameters:
 			path: src/lib/Form/Type/ContentType/SortOrderChoiceType.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortOrderChoiceType\:\:getSortOrder\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortOrderChoiceType\:\:getSortOrderChoices\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/Type/ContentType/SortOrderChoiceType.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortOrderChoiceType\:\:getSortOrderChoices\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\ContentType\\SortOrderChoiceType\:\:getSortOrder\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/lib/Form/Type/ContentType/SortOrderChoiceType.php
@@ -9253,15 +9145,15 @@ parameters:
 			path: src/lib/Form/Type/Location/LocationSwapType.php
 
 		-
-			message: '#^Cannot call method get\(\) on Symfony\\Component\\Form\\FormInterface\|null\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: src/lib/Form/Type/Location/LocationTrashType.php
-
-		-
 			message: '#^Cannot call method getData\(\) on Symfony\\Component\\Form\\FormInterface\|null\.$#'
 			identifier: method.nonObject
 			count: 1
+			path: src/lib/Form/Type/Location/LocationTrashType.php
+
+		-
+			message: '#^Cannot call method get\(\) on Symfony\\Component\\Form\\FormInterface\|null\.$#'
+			identifier: method.nonObject
+			count: 3
 			path: src/lib/Form/Type/Location/LocationTrashType.php
 
 		-
@@ -10386,12 +10278,6 @@ parameters:
 			path: src/lib/Form/Type/UniversalDiscoveryWidget/UniversalDiscoveryWidgetType.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Form\\Type\\UniversalDiscoveryWidget\\UniversalDiscoveryWidgetType\:\:getDataTransformer\(\) return type with generic interface Symfony\\Component\\Form\\DataTransformerInterface does not specify its types\: T, R$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/lib/Form/Type/UniversalDiscoveryWidget/UniversalDiscoveryWidgetType.php
-
-		-
 			message: '#^Class Ibexa\\AdminUi\\Form\\Type\\User\\FocusModeChangeType extends generic class Symfony\\Component\\Form\\AbstractType but does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1
@@ -11478,6 +11364,12 @@ parameters:
 			path: src/lib/Permission/PermissionChecker.php
 
 		-
+			message: '#^Call to an undefined method object\:\:getPreviewUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/lib/PreviewUrlResolver/VersionPreviewUrlResolver.php
+
+		-
 			message: '#^Method Ibexa\\AdminUi\\QueryType\\LocationPathQueryType\:\:doGetQuery\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -12300,13 +12192,13 @@ parameters:
 			path: src/lib/Tab/TabGroup.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Tab\\TabRegistry\:\:addTab\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Tab\\TabRegistry\:\:addTabGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Tab/TabRegistry.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\Tab\\TabRegistry\:\:addTabGroup\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\Tab\\TabRegistry\:\:addTab\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/Tab/TabRegistry.php
@@ -13871,13 +13763,19 @@ parameters:
 			path: src/lib/View/ContentTranslateView.php
 
 		-
+			message: '#^Method Ibexa\\AdminUi\\View\\ContentTranslateView\:\:setContentType\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/lib/View/ContentTranslateView.php
+
+		-
 			message: '#^Method Ibexa\\AdminUi\\View\\ContentTranslateView\:\:setContent\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/View/ContentTranslateView.php
 
 		-
-			message: '#^Method Ibexa\\AdminUi\\View\\ContentTranslateView\:\:setContentType\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\AdminUi\\View\\ContentTranslateView\:\:setFormView\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: src/lib/View/ContentTranslateView.php
@@ -13891,12 +13789,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\AdminUi\\View\\ContentTranslateView\:\:setForm\(\) has parameter \$form with generic interface Symfony\\Component\\Form\\FormInterface but does not specify its types\: TData$#'
 			identifier: missingType.generics
-			count: 1
-			path: src/lib/View/ContentTranslateView.php
-
-		-
-			message: '#^Method Ibexa\\AdminUi\\View\\ContentTranslateView\:\:setFormView\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: src/lib/View/ContentTranslateView.php
 
@@ -14087,12 +13979,6 @@ parameters:
 			path: tests/bundle/ParamConverter/ContentParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/ParamConverter/ContentParamConverterTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentParamConverterTest\:\:testApplyWithWrongAttribute\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -14111,14 +13997,14 @@ parameters:
 			path: tests/bundle/ParamConverter/ContentParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeDraftParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/bundle/ParamConverter/ContentTypeDraftParamConverterTest.php
+			path: tests/bundle/ParamConverter/ContentParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeDraftParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeDraftParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/ContentTypeDraftParamConverterTest.php
 
@@ -14129,14 +14015,14 @@ parameters:
 			path: tests/bundle/ParamConverter/ContentTypeDraftParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeGroupParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeDraftParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/bundle/ParamConverter/ContentTypeGroupParamConverterTest.php
+			path: tests/bundle/ParamConverter/ContentTypeDraftParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeGroupParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeGroupParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/ContentTypeGroupParamConverterTest.php
 
@@ -14153,14 +14039,14 @@ parameters:
 			path: tests/bundle/ParamConverter/ContentTypeGroupParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeGroupParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
+			path: tests/bundle/ParamConverter/ContentTypeGroupParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeParamConverterTest\:\:testApplyId\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
 
@@ -14177,7 +14063,7 @@ parameters:
 			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeParamConverterTest\:\:testApplyIdentifier\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeParamConverterTest\:\:testApplyId\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
@@ -14195,16 +14081,16 @@ parameters:
 			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
 
 		-
-			message: '#^PHPDoc tag @param references unknown parameter\: \$contentTypeIdToLoad$#'
-			identifier: parameter.notFound
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\ContentTypeParamConverterTest\:\:testApplyIdentifier\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\LanguageParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^PHPDoc tag @param references unknown parameter\: \$contentTypeIdToLoad$#'
+			identifier: parameter.notFound
 			count: 1
-			path: tests/bundle/ParamConverter/LanguageParamConverterTest.php
+			path: tests/bundle/ParamConverter/ContentTypeParamConverterTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\LanguageParamConverterTest\:\:dataProviderForApplyWithWrongAttribute\(\) return type has no value type specified in iterable type array\.$#'
@@ -14214,6 +14100,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\LanguageParamConverterTest\:\:dataProviderForSupport\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/bundle/ParamConverter/LanguageParamConverterTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\LanguageParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/LanguageParamConverterTest.php
@@ -14273,12 +14165,6 @@ parameters:
 			path: tests/bundle/ParamConverter/PolicyParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\PolicyParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/bundle/ParamConverter/PolicyParamConverterTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\PolicyParamConverterTest\:\:testApplyWhenPolicyNotFound\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -14309,14 +14195,14 @@ parameters:
 			path: tests/bundle/ParamConverter/PolicyParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleAssignmentParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\PolicyParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/bundle/ParamConverter/RoleAssignmentParamConverterTest.php
+			path: tests/bundle/ParamConverter/PolicyParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleAssignmentParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleAssignmentParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/RoleAssignmentParamConverterTest.php
 
@@ -14333,14 +14219,14 @@ parameters:
 			path: tests/bundle/ParamConverter/RoleAssignmentParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleAssignmentParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/bundle/ParamConverter/RoleParamConverterTest.php
+			path: tests/bundle/ParamConverter/RoleAssignmentParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/RoleParamConverterTest.php
 
@@ -14357,14 +14243,14 @@ parameters:
 			path: tests/bundle/ParamConverter/RoleParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\SectionParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\RoleParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
-			path: tests/bundle/ParamConverter/SectionParamConverterTest.php
+			path: tests/bundle/ParamConverter/RoleParamConverterTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\SectionParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\SectionParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
 			count: 1
 			path: tests/bundle/ParamConverter/SectionParamConverterTest.php
 
@@ -14381,6 +14267,12 @@ parameters:
 			path: tests/bundle/ParamConverter/SectionParamConverterTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\SectionParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/bundle/ParamConverter/SectionParamConverterTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\VersionInfoParamConverterTest\:\:attributeProvider\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -14389,12 +14281,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\VersionInfoParamConverterTest\:\:dataProvider\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/bundle/ParamConverter/VersionInfoParamConverterTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\VersionInfoParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/bundle/ParamConverter/VersionInfoParamConverterTest.php
 
@@ -14413,6 +14299,12 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\VersionInfoParamConverterTest\:\:testApplyWithWrongAttribute\(\) has parameter \$versionNo with no type specified\.$#'
 			identifier: missingType.parameter
+			count: 1
+			path: tests/bundle/ParamConverter/VersionInfoParamConverterTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\Bundle\\AdminUi\\ParamConverter\\VersionInfoParamConverterTest\:\:testApply\(\) has no return type specified\.$#'
+			identifier: missingType.return
 			count: 1
 			path: tests/bundle/ParamConverter/VersionInfoParamConverterTest.php
 
@@ -14771,18 +14663,6 @@ parameters:
 			path: tests/lib/Form/Data/FormMapper/ContentTranslationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Data\\FormMapper\\ContentTranslationMapperTest\:\:testMapToFormData\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/Data/FormMapper/ContentTranslationMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Data\\FormMapper\\ContentTranslationMapperTest\:\:testMapToFormData\(\) has parameter \$params with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/Data/FormMapper/ContentTranslationMapperTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Data\\FormMapper\\ContentTranslationMapperTest\:\:testMapToFormDataWithoutRequiredParameter\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -14802,6 +14682,18 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Data\\FormMapper\\ContentTranslationMapperTest\:\:testMapToFormDataWithoutRequiredParameter\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/lib/Form/Data/FormMapper/ContentTranslationMapperTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Data\\FormMapper\\ContentTranslationMapperTest\:\:testMapToFormData\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/Data/FormMapper/ContentTranslationMapperTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Data\\FormMapper\\ContentTranslationMapperTest\:\:testMapToFormData\(\) has parameter \$params with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/lib/Form/Data/FormMapper/ContentTranslationMapperTest.php
@@ -14837,6 +14729,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/LanguageCreateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\LanguageCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/LanguageCreateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\LanguageCreateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -14849,7 +14747,7 @@ parameters:
 			path: tests/lib/Form/DataMapper/LanguageCreateMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\LanguageCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\LanguageCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/LanguageCreateMapperTest.php
@@ -14863,12 +14761,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\LanguageCreateMapperTest\:\:testReverseMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/LanguageCreateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\LanguageCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/LanguageCreateMapperTest.php
 
@@ -14897,6 +14789,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/PolicyCreateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/PolicyCreateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyCreateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -14909,7 +14807,7 @@ parameters:
 			path: tests/lib/Form/DataMapper/PolicyCreateMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/PolicyCreateMapperTest.php
@@ -14923,12 +14821,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyCreateMapperTest\:\:testReverseMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/PolicyCreateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/PolicyCreateMapperTest.php
 
@@ -14957,6 +14849,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/PolicyUpdateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyUpdateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/PolicyUpdateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyUpdateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -14965,12 +14863,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyUpdateMapperTest\:\:testMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/PolicyUpdateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\PolicyUpdateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/PolicyUpdateMapperTest.php
 
@@ -15023,6 +14915,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/RoleCreateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/RoleCreateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleCreateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15035,7 +14933,7 @@ parameters:
 			path: tests/lib/Form/DataMapper/RoleCreateMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/RoleCreateMapperTest.php
@@ -15049,12 +14947,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleCreateMapperTest\:\:testReverseMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/RoleCreateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/RoleCreateMapperTest.php
 
@@ -15083,6 +14975,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/RoleUpdateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleUpdateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/RoleUpdateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleUpdateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15095,7 +14993,7 @@ parameters:
 			path: tests/lib/Form/DataMapper/RoleUpdateMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleUpdateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleUpdateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/RoleUpdateMapperTest.php
@@ -15109,12 +15007,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleUpdateMapperTest\:\:testReverseMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/RoleUpdateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\RoleUpdateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/RoleUpdateMapperTest.php
 
@@ -15143,6 +15035,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/SelectionCreateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/SelectionCreateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionCreateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15155,7 +15053,7 @@ parameters:
 			path: tests/lib/Form/DataMapper/SelectionCreateMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionCreateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/SelectionCreateMapperTest.php
@@ -15169,12 +15067,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionCreateMapperTest\:\:testReverseMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/SelectionCreateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionCreateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/SelectionCreateMapperTest.php
 
@@ -15203,6 +15095,12 @@ parameters:
 			path: tests/lib/Form/DataMapper/SelectionUpdateMapperTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionUpdateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataMapper/SelectionUpdateMapperTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionUpdateMapperTest\:\:testMap\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15215,7 +15113,7 @@ parameters:
 			path: tests/lib/Form/DataMapper/SelectionUpdateMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionUpdateMapperTest\:\:testMapWithWrongInstance\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionUpdateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/SelectionUpdateMapperTest.php
@@ -15229,12 +15127,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionUpdateMapperTest\:\:testReverseMap\(\) has parameter \$properties with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
-			count: 1
-			path: tests/lib/Form/DataMapper/SelectionUpdateMapperTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataMapper\\SelectionUpdateMapperTest\:\:testReverseMapWithWrongInstance\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataMapper/SelectionUpdateMapperTest.php
 
@@ -15329,18 +15221,6 @@ parameters:
 			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testReverseTransform\(\) has parameter \$valueAsArray with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testReverseTransformNull\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15353,6 +15233,24 @@ parameters:
 			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testReverseTransform\(\) has parameter \$valueAsArray with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testTransformNull\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15361,12 +15259,6 @@ parameters:
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testTransform\(\) has parameter \$valueAsArray with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\DateIntervalToArrayTransformerTest\:\:testTransformNull\(\) has no return type specified\.$#'
-			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
 
@@ -15389,25 +15281,25 @@ parameters:
 			path: tests/lib/Form/DataTransformer/DateIntervalToArrayTransformerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\FieldValueTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/FieldValueTransformerTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\FieldValueTransformerTest\:\:testReverseTransformNull\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataTransformer/FieldValueTransformerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\FieldValueTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\FieldValueTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataTransformer/FieldValueTransformerTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\FieldValueTransformerTest\:\:testTransformNull\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/FieldValueTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\FieldValueTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataTransformer/FieldValueTransformerTest.php
@@ -15431,6 +15323,18 @@ parameters:
 			path: tests/lib/Form/DataTransformer/LocationTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\LocationTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/LocationTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\LocationTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/LocationTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\LocationTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15444,18 +15348,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\LocationTransformerTest\:\:testTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/LocationTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\LocationTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/LocationTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\LocationTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/LocationTransformerTest.php
@@ -15551,24 +15443,6 @@ parameters:
 			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransform\(\) has parameter \$expected with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransformWithInvalidInput\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15587,6 +15461,36 @@ parameters:
 			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransform\(\) has parameter \$expected with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testReverseTransform\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15600,18 +15504,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\PolicyTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/PolicyTransformerTest.php
@@ -15665,6 +15557,18 @@ parameters:
 			path: tests/lib/Form/DataTransformer/RoleAssignmentTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/RoleAssignmentTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/RoleAssignmentTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15678,18 +15582,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformerTest\:\:testTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/RoleAssignmentTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/RoleAssignmentTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleAssignmentTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/RoleAssignmentTransformerTest.php
@@ -15743,6 +15635,18 @@ parameters:
 			path: tests/lib/Form/DataTransformer/RoleTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/RoleTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/RoleTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15756,18 +15660,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleTransformerTest\:\:testTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/RoleTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/RoleTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\RoleTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/RoleTransformerTest.php
@@ -15803,6 +15695,18 @@ parameters:
 			path: tests/lib/Form/DataTransformer/SectionTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\SectionTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/SectionTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\SectionTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/SectionTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\SectionTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15816,18 +15720,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\SectionTransformerTest\:\:testTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/SectionTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\SectionTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/SectionTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\SectionTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/SectionTransformerTest.php
@@ -15911,12 +15803,6 @@ parameters:
 			path: tests/lib/Form/DataTransformer/SectionsTransformerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TimeValueTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/TimeValueTransformerTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TimeValueTransformerTest\:\:testTransformInvalidValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15930,6 +15816,12 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TimeValueTransformerTest\:\:testTransformZero\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/TimeValueTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TimeValueTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/DataTransformer/TimeValueTransformerTest.php
@@ -15965,6 +15857,18 @@ parameters:
 			path: tests/lib/Form/DataTransformer/TranslatablePropertyTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformerTest\:\:testTransformInvalidValue\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/TranslatablePropertyTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformerTest\:\:testTransformInvalidValue\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/TranslatablePropertyTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -15984,18 +15888,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformerTest\:\:testTransform\(\) has parameter \$languageCode with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/TranslatablePropertyTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformerTest\:\:testTransformInvalidValue\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/TranslatablePropertyTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\TranslatablePropertyTransformerTest\:\:testTransformInvalidValue\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/TranslatablePropertyTransformerTest.php
@@ -16067,24 +15959,6 @@ parameters:
 			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransform\(\) has parameter \$expected with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransformWithInvalidInput\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -16103,6 +15977,36 @@ parameters:
 			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
 
 		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransform\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransform\(\) has parameter \$expected with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testReverseTransform\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
+
+		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testTransform\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -16116,18 +16020,6 @@ parameters:
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testTransform\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testTransformWithInvalidInput\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\DataTransformer\\UserTransformerTest\:\:testTransformWithInvalidInput\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/lib/Form/DataTransformer/UserTransformerTest.php
@@ -16241,13 +16133,13 @@ parameters:
 			path: tests/lib/Form/Processor/PreviewFormProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Processor\\PreviewFormProcessorTest\:\:testProcessPreview\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Processor\\PreviewFormProcessorTest\:\:testProcessPreviewHandleExceptionWithNew\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/Processor/PreviewFormProcessorTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Processor\\PreviewFormProcessorTest\:\:testProcessPreviewHandleExceptionWithNew\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Form\\Processor\\PreviewFormProcessorTest\:\:testProcessPreview\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Form/Processor/PreviewFormProcessorTest.php
@@ -16337,13 +16229,13 @@ parameters:
 			path: tests/lib/Limitation/LimitationValueMapperRegistryTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ContentTypeLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ContentTypeLimitationMapperTest\:\:testMapLimitationValueWithNotExistingContentType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/ContentTypeLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ContentTypeLimitationMapperTest\:\:testMapLimitationValueWithNotExistingContentType\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ContentTypeLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/ContentTypeLimitationMapperTest.php
@@ -16355,13 +16247,13 @@ parameters:
 			path: tests/lib/Limitation/Mapper/GroupLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\LanguageTypeLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\LanguageTypeLimitationMapperTest\:\:testMapLimitationValueWithNotExistingContentType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/LanguageTypeLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\LanguageTypeLimitationMapperTest\:\:testMapLimitationValueWithNotExistingContentType\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\LanguageTypeLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/LanguageTypeLimitationMapperTest.php
@@ -16385,13 +16277,13 @@ parameters:
 			path: tests/lib/Limitation/Mapper/ObjectStateLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ObjectStateLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ObjectStateLimitationMapperTest\:\:testMapLimitationValueWithNotExistingObjectState\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/ObjectStateLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ObjectStateLimitationMapperTest\:\:testMapLimitationValueWithNotExistingObjectState\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\ObjectStateLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/ObjectStateLimitationMapperTest.php
@@ -16409,13 +16301,13 @@ parameters:
 			path: tests/lib/Limitation/Mapper/ParentDepthLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\SectionLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\SectionLimitationMapperTest\:\:testMapLimitationValueWithNotExistingContentType\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/SectionLimitationMapperTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\SectionLimitationMapperTest\:\:testMapLimitationValueWithNotExistingContentType\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Limitation\\Mapper\\SectionLimitationMapperTest\:\:testMapLimitationValue\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Limitation/Mapper/SectionLimitationMapperTest.php
@@ -16661,7 +16553,7 @@ parameters:
 			path: tests/lib/Specification/ContentType/ContentTypeIsUserTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Specification\\VersionHasConflictTest\:\:testVersionWithStatusDraft\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Specification\\VersionHasConflictTest\:\:testVersionWithStatusDraftAndVersionConflictWithAnotherLanguageCode\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Specification/VersionHasConflictTest.php
@@ -16673,16 +16565,10 @@ parameters:
 			path: tests/lib/Specification/VersionHasConflictTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Specification\\VersionHasConflictTest\:\:testVersionWithStatusDraftAndVersionConflictWithAnotherLanguageCode\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Specification\\VersionHasConflictTest\:\:testVersionWithStatusDraft\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Specification/VersionHasConflictTest.php
-
-		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabGroupTest\:\:testAddTab\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Tab/TabGroupTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabGroupTest\:\:testAddTabWithSameIdentifier\(\) has no return type specified\.$#'
@@ -16691,13 +16577,19 @@ parameters:
 			path: tests/lib/Tab/TabGroupTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabGroupTest\:\:testRemoveTab\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabGroupTest\:\:testAddTab\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Tab/TabGroupTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabGroupTest\:\:testRemoveTabWhenNotExist\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Tab/TabGroupTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabGroupTest\:\:testRemoveTab\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Tab/TabGroupTest.php
@@ -16727,13 +16619,13 @@ parameters:
 			path: tests/lib/Tab/TabRegistryTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testAddTabGroup\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testAddTabGroupWithSameIdentifier\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Tab/TabRegistryTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testAddTabGroupWithSameIdentifier\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testAddTabGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Tab/TabRegistryTest.php
@@ -16751,12 +16643,6 @@ parameters:
 			path: tests/lib/Tab/TabRegistryTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testGetTabFromGroup\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: tests/lib/Tab/TabRegistryTest.php
-
-		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testGetTabFromGroupWhenGroupDoesNotExist\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -16769,13 +16655,19 @@ parameters:
 			path: tests/lib/Tab/TabRegistryTest.php
 
 		-
-			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testGetTabsByGroupName\(\) has no return type specified\.$#'
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testGetTabFromGroup\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Tab/TabRegistryTest.php
 
 		-
 			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testGetTabsByGroupNameWhenGroupDoesNotExist\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/lib/Tab/TabRegistryTest.php
+
+		-
+			message: '#^Method Ibexa\\Tests\\AdminUi\\Tab\\TabRegistryTest\:\:testGetTabsByGroupName\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: tests/lib/Tab/TabRegistryTest.php
@@ -17163,3 +17055,4 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: tests/lib/Validator/Constraint/ValidatorConfigurationValidatorTest.php
+

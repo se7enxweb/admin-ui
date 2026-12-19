@@ -72,7 +72,7 @@ class ContentCreateContentTypeChoiceLoader implements ChoiceLoaderInterface
         }
 
         foreach ($contentTypesGroups as $group => $contentTypes) {
-            $contentTypesGroups[$group] = array_filter($contentTypes, function (ContentType $contentType) {
+            $contentTypesGroups[$group] = array_filter($contentTypes, function (ContentType $contentType): bool {
                 return \in_array($contentType->id, $this->restrictedContentTypesIds);
             });
         }
@@ -83,8 +83,10 @@ class ContentCreateContentTypeChoiceLoader implements ChoiceLoaderInterface
     /**
      * {@inheritdoc}
      */
-    public function loadChoicesForValues(array $values, $value = null)
-    {
+    public function loadChoicesForValues(
+        array $values,
+        $value = null
+    ) {
         // Optimize
         $values = array_filter($values);
         if (empty($values)) {
@@ -97,8 +99,10 @@ class ContentCreateContentTypeChoiceLoader implements ChoiceLoaderInterface
     /**
      * {@inheritdoc}
      */
-    public function loadValuesForChoices(array $choices, $value = null)
-    {
+    public function loadValuesForChoices(
+        array $choices,
+        $value = null
+    ) {
         // Optimize
         $choices = array_filter($choices);
         if (empty($choices)) {

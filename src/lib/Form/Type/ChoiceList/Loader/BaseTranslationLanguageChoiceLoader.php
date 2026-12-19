@@ -13,18 +13,20 @@ use Ibexa\Contracts\Core\Repository\Values\Content\Language;
 
 class BaseTranslationLanguageChoiceLoader extends BaseChoiceLoader
 {
-    /** @var \Ibexa\Contracts\Core\Repository\LanguageService */
+    /** @var LanguageService */
     protected $languageService;
 
     /** @var string[] */
     protected $languageCodes;
 
     /**
-     * @param \Ibexa\Contracts\Core\Repository\LanguageService $languageService
+     * @param LanguageService $languageService
      * @param string[] $languageCodes
      */
-    public function __construct(LanguageService $languageService, $languageCodes)
-    {
+    public function __construct(
+        LanguageService $languageService,
+        $languageCodes
+    ) {
         $this->languageService = $languageService;
         $this->languageCodes = $languageCodes;
     }
@@ -36,7 +38,7 @@ class BaseTranslationLanguageChoiceLoader extends BaseChoiceLoader
     {
         return array_filter(
             $this->languageService->loadLanguages(),
-            function (Language $language) {
+            function (Language $language): bool {
                 return $language->enabled && in_array($language->languageCode, $this->languageCodes, true);
             }
         );

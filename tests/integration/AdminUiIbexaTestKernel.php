@@ -9,18 +9,22 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Integration\AdminUi;
 
 use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
+use Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle;
 use Hautelook\TemplatedUriBundle\HautelookTemplatedUriBundle;
 use Ibexa\AdminUi\Util\ContentTypeFieldsExtractorInterface;
 use Ibexa\Bundle\AdminUi\IbexaAdminUiBundle;
 use Ibexa\Bundle\ContentForms\IbexaContentFormsBundle;
 use Ibexa\Bundle\DesignEngine\IbexaDesignEngineBundle;
+use Ibexa\Bundle\DoctrineMigrations\IbexaDoctrineMigrationsBundle;
 use Ibexa\Bundle\Notifications\IbexaNotificationsBundle;
 use Ibexa\Bundle\Rest\IbexaRestBundle;
 use Ibexa\Bundle\Search\IbexaSearchBundle;
+use Ibexa\Bundle\Test\Core\IbexaTestCoreBundle;
 use Ibexa\Bundle\Test\Rest\IbexaTestRestBundle;
 use Ibexa\Bundle\TwigComponents\IbexaTwigComponentsBundle;
 use Ibexa\Bundle\User\IbexaUserBundle;
 use Ibexa\Contracts\AdminUi\ContentType\ContentTypeFieldsByExpressionServiceInterface;
+use Ibexa\Contracts\AdminUi\UniversalDiscovery\Provider;
 use Ibexa\Contracts\Core\Persistence\Content\Type\Handler as ContentTypeHandler;
 use Ibexa\Contracts\Core\Repository\BookmarkService;
 use Ibexa\Contracts\Test\Core\IbexaTestKernel;
@@ -42,6 +46,12 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
     public function registerBundles(): iterable
     {
         yield from parent::registerBundles();
+
+        // required by Bootstrapper: provides HooksExecutorInterface and the built-in hooks
+        yield new IbexaTestCoreBundle();
+
+        yield new DoctrineMigrationsBundle();
+        yield new IbexaDoctrineMigrationsBundle();
 
         yield new HautelookTemplatedUriBundle();
         yield new KnpMenuBundle();
@@ -72,6 +82,8 @@ final class AdminUiIbexaTestKernel extends IbexaTestKernel
         yield ContentTypeHandler::class;
 
         yield ContentTypeFieldsByExpressionServiceInterface::class;
+
+        yield Provider::class;
     }
 
     protected static function getExposedServicesById(): iterable

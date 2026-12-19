@@ -3,7 +3,7 @@
     const { dangerouslySetInnerHTML, dangerouslyInsertAdjacentHTML } = ibexa.helpers.dom;
 
     const EVENT_VALUE_CHANGED = 'change';
-    const RESTRICTED_AREA_ITEMS_CONTAINER = 190;
+    const RESTRICTED_AREA_ITEMS_CONTAINER = 90;
     const MINIMUM_LETTERS_TO_FILTER = 3;
 
     class DropdownPopover extends bootstrap.Popover {
@@ -179,28 +179,48 @@
             const stringifiedValue = JSON.stringify(String(value));
             const optionToSelect = this.itemsListContainer.querySelector(`.ibexa-dropdown__item[data-value=${stringifiedValue}]`);
 
+            if (this.checkIsOptionDisabled(optionToSelect)) {
+                return;
+            }
+
             return this.onSelect(optionToSelect, true);
         }
 
-        onSelect(element, selected) {
-            const { choiceIcon } = element.dataset;
-            const value = JSON.stringify(String(element.dataset.value));
+        getValueFromElement(element, isJSONValue = true) {
+            const value = String(element.dataset.value);
 
-            if (this.canSelectOnlyOne && selected) {
-                this.hideOptions();
-                this.clearCurrentSelection(false);
+            if (!isJSONValue) {
+                return value;
             }
+
+            return JSON.stringify(String(element.dataset.value));
+        }
+
+        checkIsOptionDisabled(option) {
+            return option?.classList.contains('ibexa-dropdown__item--disabled');
+        }
+
+        onSelectSetSourceInputState(element, selected) {
+            const value = this.getValueFromElement(element);
 
             if (value) {
                 this.sourceInput.querySelector(`[value=${value}]`).selected = selected;
+            }
+        }
 
-                if (!this.canSelectOnlyOne) {
-                    element.querySelector('.ibexa-input').checked = selected;
-                }
+        onSelectSetItemsListState(element, selected) {
+            const value = this.getValueFromElement(element);
+
+            if (value && !this.canSelectOnlyOne) {
+                element.querySelector('.ibexa-input').checked = selected;
             }
 
             this.itemsListContainer.querySelector(`[data-value=${value}]`).classList.toggle('ibexa-dropdown__item--selected', selected);
+        }
 
+        onSelectSetSelectionInfoState(element, selected) {
+            const { choiceIcon } = element.dataset;
+            const value = this.getValueFromElement(element);
             const selectedItemsList = this.container.querySelector('.ibexa-dropdown__selection-info');
 
             if (selected) {
@@ -218,12 +238,32 @@
             }
 
             this.fitItems();
+        }
+
+        onSelectSetCurrentSelectedValueState(element) {
+            const value = this.getValueFromElement(element);
 
             if (this.currentSelectedValue !== value || !this.canSelectOnlyOne) {
                 this.fireValueChangedEvent();
 
                 this.currentSelectedValue = value;
             }
+        }
+
+        onSelect(element, selected) {
+            if (!element || this.checkIsOptionDisabled(element)) {
+                return;
+            }
+
+            if (this.canSelectOnlyOne && selected) {
+                this.hideOptions();
+                this.clearCurrentSelection(false);
+            }
+
+            this.onSelectSetSourceInputState(element, selected);
+            this.onSelectSetItemsListState(element, selected);
+            this.onSelectSetSelectionInfoState(element, selected);
+            this.onSelectSetCurrentSelectedValueState(element, selected);
         }
 
         onInteractionOutside(event) {
@@ -266,6 +306,11 @@
 
         onOptionClick({ target }) {
             const option = target.closest('.ibexa-dropdown__item');
+
+            if (!option || this.checkIsOptionDisabled(option)) {
+                return;
+            }
+
             const isSelected = this.canSelectOnlyOne || !option.classList.contains('ibexa-dropdown__item--selected');
 
             return this.onSelect(option, isSelected);
@@ -291,6 +336,13 @@
 
             this.fitItems();
             this.fireValueChangedEvent();
+        }
+
+        deselectOptionByValue(value) {
+            const stringifiedValue = JSON.stringify(String(value));
+            const optionToDeselect = this.itemsListContainer.querySelector(`.ibexa-dropdown__item[data-value=${stringifiedValue}]`);
+
+            return this.deselectOption(optionToDeselect);
         }
 
         fitItems() {
@@ -420,7 +472,7 @@
             });
 
             optionsToRecreate.forEach((option) => {
-                this.createOption(option.value, option.innerHTML);
+                this.createOption(option.value, option.innerHTML, option.disabled);
             });
 
             const selectedItems = this.getSelectedItems();
@@ -444,13 +496,18 @@
             optionNode.remove();
         }
 
-        createOption(value, label) {
+        createOption(value, label, isDisabled = false) {
             const container = doc.createElement('div');
             const itemRendered = this.itemTemplate.replaceAll('{{ value }}', escapeHTMLAttribute(value)).replaceAll('{{ label }}', label);
 
             container.insertAdjacentHTML('beforeend', itemRendered);
 
             const optionNode = container.firstElementChild;
+
+            if (isDisabled) {
+                optionNode.classList.add('ibexa-dropdown__item--disabled');
+                optionNode.setAttribute('aria-disabled', 'true');
+            }
 
             optionNode.addEventListener('click', this.onOptionClick, false);
             this.itemsListContainer.append(optionNode);
@@ -526,7 +583,7 @@
             );
             this.itemsPopover._element.removeAttribute('title');
 
-            if (this.isDynamic) {
+            if (this.isDynamic && this.canSelectOnlyOne) {
                 this.selectFirstOption();
             }
 
@@ -543,7 +600,7 @@
             this.itemsPopover._element.addEventListener('shown.bs.popover', this.onPopoverShow);
             this.itemsPopover._element.addEventListener('hidden.bs.popover', this.onPopoverHide);
             this.itemsListContainer
-                .querySelectorAll('.ibexa-dropdown__item:not([disabled])')
+                .querySelectorAll('.ibexa-dropdown__item:not(.ibexa-dropdown__item--disabled)')
                 .forEach((option) => option.addEventListener('click', this.onOptionClick, false));
 
             if (this.itemsFilterInput) {
@@ -590,6 +647,36 @@
             );
 
             selectedItems.forEach((selectedItem) => this.attachSelectedItemEvents(selectedItem));
+        }
+
+        toggleOptionEnabled(value, isEnabled) {
+            const stringifiedValue = JSON.stringify(String(value));
+            const item = this.itemsListContainer.querySelector(`[data-value=${stringifiedValue}]`);
+            const option = this.sourceInput.querySelector(`[value=${stringifiedValue}]`);
+
+            if (item) {
+                item.classList.toggle('ibexa-dropdown__item--disabled', !isEnabled);
+                item.toggleAttribute('aria-disabled', !isEnabled);
+            }
+
+            if (option) {
+                option.disabled = !isEnabled;
+            }
+        }
+
+        disableOption(value) {
+            this.toggleOptionEnabled(value, false);
+        }
+
+        enableOption(value) {
+            this.toggleOptionEnabled(value, true);
+        }
+
+        isOptionDisabled(value) {
+            const stringifiedValue = JSON.stringify(String(value));
+            const option = this.sourceInput.querySelector(`[value=${stringifiedValue}]`);
+
+            return option.disabled;
         }
     }
 

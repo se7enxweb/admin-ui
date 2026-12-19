@@ -104,12 +104,6 @@ services:
         tags:
             - controller.service_arguments
 
-    Ibexa\Bundle\AdminUi\Controller\AllNotificationsController:
-        parent: Ibexa\Contracts\AdminUi\Controller\Controller
-        autowire: true
-        tags:
-            - controller.service_arguments
-
     Ibexa\Bundle\AdminUi\Controller\ObjectStateController:
         parent: Ibexa\Contracts\AdminUi\Controller\Controller
         autowire: true
@@ -256,5 +250,22 @@ services:
             $downloadLimit: '%ibexa.dam_widget.image.download_limit%'
             $formatter: '@ibexa.user.settings.full_datetime_format.formatter'
             $imageMappings: '%ibexa.dam_widget.image.mappings%'
+        tags:
+            - controller.service_arguments
+
+    Ibexa\Bundle\AdminUi\Controller\ContentTypeFieldsByExpressionController:
+        parent: Ibexa\Rest\Server\Controller
+        arguments:
+            $fieldsByExpressionService: '@Ibexa\Contracts\AdminUi\ContentType\ContentTypeFieldsByExpressionServiceInterface'
+        tags:
+            - controller.service_arguments
+
+    Ibexa\Bundle\AdminUi\Controller\SiteAccess\SiteAccessController:
+        parent: Ibexa\Rest\Server\Controller
+        autowire: true
+        arguments:
+            $siteAccessResolvers: !tagged_locator
+                tag: 'ibexa.site_access.resolver'
+                index_by: type
         tags:
             - controller.service_arguments

@@ -17,8 +17,11 @@ class ChangePasswordPage extends Page
 {
     private ContentActionsMenu $contentActionsMenu;
 
-    public function __construct(Session $session, Router $router, ContentActionsMenu $contentActionsMenu)
-    {
+    public function __construct(
+        Session $session,
+        Router $router,
+        ContentActionsMenu $contentActionsMenu
+    ) {
         parent::__construct($session, $router);
         $this->contentActionsMenu = $contentActionsMenu;
     }
@@ -42,6 +45,13 @@ class ChangePasswordPage extends Page
     public function setConfirmPassword(string $value): void
     {
         $this->getHTMLPage()->find($this->getLocator('confirmPassword'))->setValue($value);
+    }
+
+    public function verifyPasswordValidationMessage(string $expectedMessage): void
+    {
+        $this->getHTMLPage()->setTimeout(3)
+            ->find(new VisibleCSSLocator('validation', '.ibexa-form-error'))
+            ->assert()->textEquals($expectedMessage);
     }
 
     protected function specifyLocators(): array

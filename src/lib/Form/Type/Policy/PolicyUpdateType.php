@@ -10,7 +10,9 @@ namespace Ibexa\AdminUi\Form\Type\Policy;
 
 use Ibexa\AdminUi\Form\Data\Policy\PolicyUpdateData;
 use Ibexa\AdminUi\Form\Type\Role\LimitationType;
+use Ibexa\Contracts\Core\Limitation\Type;
 use Ibexa\Contracts\Core\Repository\RoleService;
+use Ibexa\Contracts\Core\Repository\Values\User\Limitation;
 use JMS\TranslationBundle\Annotation\Desc;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
@@ -24,13 +26,13 @@ class PolicyUpdateType extends AbstractType
 {
     public const BTN_SAVE = 'save';
 
-    /** @var \Ibexa\Contracts\Core\Repository\RoleService */
+    /** @var RoleService */
     private $roleService;
 
     /**
      * PolicyLimitationsType constructor.
      *
-     * @param \Ibexa\Contracts\Core\Repository\RoleService $roleService
+     * @param RoleService $roleService
      */
     public function __construct(RoleService $roleService)
     {
@@ -40,8 +42,10 @@ class PolicyUpdateType extends AbstractType
     /**
      * {@inheritdoc}
      */
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
+    public function buildForm(
+        FormBuilderInterface $builder,
+        array $options
+    ) {
         $builder
             ->add(
                 'policy',
@@ -63,7 +67,7 @@ class PolicyUpdateType extends AbstractType
                 ['label' => /** @Desc("Save and close") */ 'policy_update.save_and_close']
             );
 
-        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) use ($options) {
+        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) use ($options): void {
             $data = $event->getData();
             $form = $event->getForm();
 
@@ -101,13 +105,15 @@ class PolicyUpdateType extends AbstractType
      * Generates the limitation list from existing limitations (already configured for current policy) and
      * available limitation types available for current policy (i.e. current module/function combination).
      *
-     * @param \Ibexa\Contracts\Core\Repository\Values\User\Limitation[] $existingLimitations
-     * @param \Ibexa\Contracts\Core\Limitation\Type[] $availableLimitationTypes
+     * @param Limitation[] $existingLimitations
+     * @param Type[] $availableLimitationTypes
      *
-     * @return array|\Ibexa\Contracts\Core\Repository\Values\User\Limitation[]
+     * @return array|Limitation[]
      */
-    private function generateLimitationList(array $existingLimitations, array $availableLimitationTypes): array
-    {
+    private function generateLimitationList(
+        array $existingLimitations,
+        array $availableLimitationTypes
+    ): array {
         $limitations = [];
         foreach ($existingLimitations as $limitation) {
             $limitations[$limitation->getIdentifier()] = $limitation;

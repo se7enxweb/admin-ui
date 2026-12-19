@@ -10,6 +10,7 @@ namespace Ibexa\AdminUi\Form\DataTransformer;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\SectionService;
+use Ibexa\Contracts\Core\Repository\Values\Content\Section;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 
@@ -18,11 +19,11 @@ use Symfony\Component\Form\Exception\TransformationFailedException;
  */
 class SectionsTransformer implements DataTransformerInterface
 {
-    /** @var \Ibexa\Contracts\Core\Repository\SectionService */
+    /** @var SectionService */
     protected $sectionService;
 
     /**
-     * @param \Ibexa\Contracts\Core\Repository\SectionService $sectionService
+     * @param SectionService $sectionService
      */
     public function __construct(SectionService $sectionService)
     {
@@ -53,7 +54,7 @@ class SectionsTransformer implements DataTransformerInterface
      *
      * @return array|null
      *
-     * @throws \Symfony\Component\Form\Exception\TransformationFailedException
+     * @throws TransformationFailedException
      */
     public function reverseTransform($value): ?array
     {
@@ -68,7 +69,7 @@ class SectionsTransformer implements DataTransformerInterface
         $value = explode(',', $value);
 
         try {
-            return array_map(function (string $id) {
+            return array_map(function (string $id): Section {
                 return $this->sectionService->loadSection((int)$id);
             }, $value);
         } catch (NotFoundException $e) {

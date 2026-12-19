@@ -20,8 +20,10 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class FloatFormMapper implements FieldDefinitionFormMapperInterface
 {
-    public function mapFieldDefinitionForm(FormInterface $fieldDefinitionForm, FieldDefinitionData $fieldDefinition): void
-    {
+    public function mapFieldDefinitionForm(
+        FormInterface $fieldDefinitionForm,
+        FieldDefinitionData $fieldDefinition
+    ): void {
         $isTranslation = $fieldDefinition->contentTypeData->languageCode !== $fieldDefinition->contentTypeData->mainLanguageCode;
         $defaultValueForm = $fieldDefinitionForm
             ->getConfig()
@@ -44,6 +46,7 @@ class FloatFormMapper implements FieldDefinitionFormMapperInterface
                     'property_path' => 'validatorConfiguration[FloatValueValidator][minFloatValue]',
                     'label' => /** @Desc("Minimum value") */ 'field_definition.ezfloat.min_value',
                     'disabled' => $isTranslation,
+                    'html5' => true,
                 ]
             )
             ->add(
@@ -54,6 +57,7 @@ class FloatFormMapper implements FieldDefinitionFormMapperInterface
                     'property_path' => 'validatorConfiguration[FloatValueValidator][maxFloatValue]',
                     'label' => /** @Desc("Maximum value") */ 'field_definition.ezfloat.max_value',
                     'disabled' => $isTranslation,
+                    'html5' => true,
                 ]
             )
             ->add($defaultValueForm);

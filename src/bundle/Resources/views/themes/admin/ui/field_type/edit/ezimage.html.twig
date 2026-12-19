@@ -6,7 +6,7 @@
     {% set preview_block_name = 'ezimage_preview' %}
     {% set max_file_size = min(form.parent.vars.value.fieldDefinition.validatorConfiguration.FileSizeValidator.maxFileSize * 1024 * 1024, max_upload_size|round) %}
 
-    {% if mime_types is defined %}
+    {% if mime_types is defined and mime_types is not empty %}
         {% set attr = attr|merge({'data-allowed-file-types': mime_types|join(','), 'accept': mime_types|join(',') }) %}
     {% else %}
         {% set attr = attr|merge({'accept': 'image/*' }) %}
@@ -45,12 +45,18 @@
                         </svg>
                         <span class="ibexa-btn__label">{{ 'content.field_type.ezimage.preview'|trans|desc('Preview') }}</span>
                     </a>
+
+                    {% if version_info is defined %}
+                        {% set content_id = version_info.contentInfo.id %}
+                        {% set version_no = version_info.versionNo %}
+                    {% endif %}
+
                     {{ ibexa_twig_component_group(
                         'admin-ui-image-edit-actions-after',
                         {
                             'fieldDefinitionIdentifier' : form.parent.vars.value.fieldDefinition.identifier,
-                            'contentId' : app.request.get('contentId'),
-                            'versionNo' : app.request.get('versionNo'),
+                            'contentId' : content_id ?? app.request.get('contentId'),
+                            'versionNo' : version_no ?? app.request.get('versionNo'),
                             'disabled': readonly ? true : false,
                         }
                     ) }}

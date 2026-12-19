@@ -1,5 +1,6 @@
-const controlZIndex = (container) => {
-    const initialZIndex = container.style.zIndex;
+const controlZIndex = (container, ZIndexValue) => {
+    const initialZIndex = getComputedStyle(container).zIndex;
+    container.style.zIndex = ZIndexValue;
 
     container.addEventListener('show.bs.modal', () => {
         container.style.zIndex = 'initial';
@@ -20,7 +21,7 @@ const controlManyZIndexes = (items, listenerContainer) => {
     };
 
     items.forEach(({ container }) => {
-        containersInitialZIndexes.set(container, container.style.zIndex);
+        containersInitialZIndexes.set(container, getComputedStyle(container).zIndex);
     });
 
     listenerContainer.addEventListener(

@@ -12,6 +12,8 @@ use Ibexa\ContentForms\Data\Content\ContentUpdateData;
 use Ibexa\ContentForms\Event\ContentFormEvents;
 use Ibexa\ContentForms\Event\FormActionEvent;
 use Ibexa\Contracts\ContentForms\Data\Content\FieldData;
+use Ibexa\Contracts\Core\FieldType\ReferenceAwareExternalStorage;
+use Ibexa\Contracts\Core\Options\Context;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -20,7 +22,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  */
 class TranslationFormProcessor implements EventSubscriberInterface
 {
-    /** @var \Ibexa\Contracts\Core\Repository\ContentService */
+    /** @var ContentService */
     private $contentService;
 
     public function __construct(
@@ -44,19 +46,25 @@ class TranslationFormProcessor implements EventSubscriberInterface
      *
      * This step is required to achieve compatibility with other FormProcessors.
      *
-     * @param \Ibexa\ContentForms\Event\FormActionEvent $event
+     * @param FormActionEvent $event
      */
     public function createContentDraft(FormActionEvent $event): void
     {
-        /** @var \Ibexa\AdminUi\Form\Data\ContentTranslationData $data */
+        /** @var ContentTranslationData $data */
         $data = $event->getData();
 
         if (!$data instanceof ContentTranslationData) {
             return;
         }
 
-        $contentDraft = $this->contentService->createContentDraft($data->content->contentInfo);
-        $fields = array_filter($data->fieldsData, static function (FieldData $fieldData) use ($contentDraft, $data) {
+        $contentDraft = $this->contentService->createContentDraft(
+            $data->content->contentInfo,
+            null,
+            null,
+            null,
+            new Context([ReferenceAwareExternalStorage::REFERENCE_LANGUAGE_CODE => $data->initialLanguageCode])
+        );
+        $fields = array_filter($data->fieldsData, static function (FieldData $fieldData) use ($contentDraft, $data): bool {
             $mainLanguageCode = $contentDraft->getVersionInfo()->getContentInfo()->mainLanguageCode;
 
             return $mainLanguageCode === $data->initialLanguageCode

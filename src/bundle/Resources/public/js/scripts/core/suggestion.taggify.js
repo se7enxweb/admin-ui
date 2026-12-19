@@ -1,4 +1,5 @@
 import { getRestInfo } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper';
+import { escapeHTML } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/text.helper';
 
 (function (global, doc, ibexa) {
     const MIN_QUERY_LENGTH = 3;
@@ -118,13 +119,19 @@ import { getRestInfo } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scri
 
         renderSuggestionItem(item) {
             const itemTemplate = this.suggestionsListNode.dataset.template;
-            const renderedTemplate = itemTemplate.replace('{{ name }}', item.TranslatedName);
+            const renderedTemplate = itemTemplate.replace('{{ name }}', escapeHTML(item.TranslatedName));
             const container = doc.createElement('div');
 
             container.innerHTML = '';
             container.insertAdjacentHTML('beforeend', renderedTemplate);
 
             return container.querySelector('div');
+        }
+
+        triggerSuggestionsRequest() {
+            if (this.inputNode.value.length >= MIN_QUERY_LENGTH) {
+                this.getSuggestions(this.inputNode.value);
+            }
         }
 
         handleInputKeyUp(event) {
@@ -136,9 +143,7 @@ import { getRestInfo } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scri
                 return;
             }
 
-            if (this.inputNode.value.length >= MIN_QUERY_LENGTH) {
-                this.getSuggestions(this.inputNode.value);
-            }
+            this.triggerSuggestionsRequest();
         }
 
         init() {

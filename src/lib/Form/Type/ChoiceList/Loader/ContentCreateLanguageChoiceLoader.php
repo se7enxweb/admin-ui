@@ -55,6 +55,8 @@ final readonly class ContentCreateLanguageChoiceLoader implements ChoiceLoaderIn
     }
 
     /**
+     * @param array<int|string, mixed> $choices
+     *
      * @return string[]
      */
     public function loadValuesForChoices(

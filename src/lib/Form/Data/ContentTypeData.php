@@ -88,7 +88,7 @@ class ContentTypeData extends ContentTypeUpdateStruct implements NewnessCheckabl
 
     public function addFieldDefinitionData(FieldDefinitionData $fieldDefinitionData): void
     {
-        $this->fieldDefinitionsData[$fieldDefinitionData->fieldGroup][$fieldDefinitionData->identifier] = $fieldDefinitionData;
+        $this->fieldDefinitionsData[$fieldDefinitionData->fieldGroup ?? ''][$fieldDefinitionData->identifier ?? ''] = $fieldDefinitionData;
     }
 
     public function addMetaFieldDefinitionData(FieldDefinitionData $fieldDefinitionData): void
@@ -96,7 +96,7 @@ class ContentTypeData extends ContentTypeUpdateStruct implements NewnessCheckabl
         $fieldGroup = $fieldDefinitionData->fieldGroup;
         $identifier = $fieldDefinitionData->identifier;
 
-        $this->metaFieldDefinitionsData[$fieldGroup][$identifier] = $fieldDefinitionData;
+        $this->metaFieldDefinitionsData[$fieldGroup ?? ''][$identifier ?? ''] = $fieldDefinitionData;
     }
 
     public function replaceFieldDefinitionData(
@@ -109,7 +109,7 @@ class ContentTypeData extends ContentTypeUpdateStruct implements NewnessCheckabl
             }
         }
 
-        $this->fieldDefinitionsData[$fieldDefinitionData->fieldGroup][$fieldDefinitionIdentifier] = $fieldDefinitionData;
+        $this->fieldDefinitionsData[$fieldDefinitionData->fieldGroup ?? ''][$fieldDefinitionIdentifier] = $fieldDefinitionData;
     }
 
     /**

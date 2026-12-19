@@ -70,6 +70,8 @@ final readonly class SiteAccessChoiceLoader implements ChoiceLoaderInterface
     }
 
     /**
+     * @param array<int|string, mixed> $choices
+     *
      * @return string[]
      */
     public function loadValuesForChoices(

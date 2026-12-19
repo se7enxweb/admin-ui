@@ -85,7 +85,7 @@ final class UserPermissionsLimitationMapper implements LimitationValueMapperInte
                     $choices = [];
                     /** @var UserGroup $userGroup */
                     foreach ($userGroups as $userGroup) {
-                        $choices[$userGroup->getName()] = $userGroup->getId();
+                        $choices[$userGroup->getName() ?? ''] = $userGroup->getId();
                     }
 
                     return $choices;

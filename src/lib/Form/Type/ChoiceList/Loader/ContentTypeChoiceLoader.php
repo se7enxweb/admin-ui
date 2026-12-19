@@ -71,6 +71,8 @@ class ContentTypeChoiceLoader implements ChoiceLoaderInterface
     }
 
     /**
+     * @param array<int|string, mixed> $choices
+     *
      * @return string[]
      */
     public function loadValuesForChoices(

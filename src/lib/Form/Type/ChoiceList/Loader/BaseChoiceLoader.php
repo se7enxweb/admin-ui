@@ -28,6 +28,11 @@ abstract class BaseChoiceLoader implements ChoiceLoaderInterface
         return new ArrayChoiceList($this->getChoiceList(), $value);
     }
 
+    /**
+     * @param array<int|string, string> $values
+     *
+     * @return array<int|string, mixed>
+     */
     public function loadChoicesForValues(
         array $values,
         ?callable $value = null
@@ -41,6 +46,11 @@ abstract class BaseChoiceLoader implements ChoiceLoaderInterface
         return $this->loadChoiceList($value)->getChoicesForValues($values);
     }
 
+    /**
+     * @param array<int|string, mixed> $choices
+     *
+     * @return array<int|string, string>
+     */
     public function loadValuesForChoices(
         array $choices,
         ?callable $value = null

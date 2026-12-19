@@ -17,8 +17,10 @@ class UserPreferencesContext implements Context
 
     private UserSettingsPage $userSettingsPage;
 
-    public function __construct(ChangePasswordPage $changePasswordPage, UserSettingsPage $userSettingsPage)
-    {
+    public function __construct(
+        ChangePasswordPage $changePasswordPage,
+        UserSettingsPage $userSettingsPage
+    ) {
         $this->changePasswordPage = $changePasswordPage;
         $this->userSettingsPage = $userSettingsPage;
     }
@@ -42,8 +44,10 @@ class UserPreferencesContext implements Context
     /**
      * @When I change password from :oldPassword to :newPassword
      */
-    public function iChangePassword($oldPassword, $newPassword): void
-    {
+    public function iChangePassword(
+        $oldPassword,
+        $newPassword
+    ): void {
         $this->changePasswordPage->verifyIsLoaded();
         $this->changePasswordPage->setOldPassword($oldPassword);
         $this->changePasswordPage->setNewPassword($newPassword);
@@ -61,6 +65,14 @@ class UserPreferencesContext implements Context
     }
 
     /**
+     * @Then :fieldName field validates with error message :expectedMessage
+     */
+    public function iValidateOldPassword(string $expectedMessage): void
+    {
+        $this->changePasswordPage->verifyPasswordValidationMessage($expectedMessage);
+    }
+
+    /**
      * @Given I disable Help center
      */
     public function iDisableHelpCenter(): void
@@ -68,5 +80,15 @@ class UserPreferencesContext implements Context
         $this->userSettingsPage->openBrowsingEditionPage();
         $this->userSettingsPage->verifyIsLoaded();
         $this->userSettingsPage->disableHelpCenter();
+    }
+
+    /**
+     * @Given I enable help center
+     */
+    public function iEnableHelpCenter(): void
+    {
+        $this->userSettingsPage->openBrowsingEditionPage();
+        $this->userSettingsPage->verifyIsLoaded();
+        $this->userSettingsPage->enableHelpCenter();
     }
 }

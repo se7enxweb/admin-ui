@@ -1,5 +1,5 @@
 import { getAdminUiConfig, getFlatpickr } from '@ibexa-admin-ui/src/bundle/Resources/public/js/scripts/helpers/context.helper';
-import { convertDateToTimezone, formatShortDateTime } from '../helpers/timezone.helper';
+import { convertDateToTimezone, formatShortDateTime, is24hrFormat } from '../helpers/timezone.helper';
 import { setInstance } from '../helpers/object.instances';
 
 const { ibexa } = window;
@@ -8,7 +8,6 @@ const SECTION_ADJUSTMENT = 24;
 const PICKER_ADJUSTMENT = 2;
 const DEFAULT_CONFIG = {
     enableTime: true,
-    time_24hr: true,
     formatDate: (date) => formatShortDateTime(date, null),
     onOpen: (selectedDates, dateStr, instance) => {
         instance.scrollHandler = () => {
@@ -55,12 +54,15 @@ class DateTimePicker {
         this.onInput = this.onInput.bind(this);
         this.clear = this.clear.bind(this);
 
+        const time24hr = config.is24HrFormat?.() ?? is24hrFormat();
+
         this.flatpickrConfig = {
             ...DEFAULT_CONFIG,
             inline: this.fieldWrapper.classList.contains('ibexa-date-time-picker--inline-datetime-popup'),
             onChange: this.onChange,
             ignoredFocusElements: [this.actionsWrapper],
             ...(config.flatpickrConfig ?? {}),
+            time_24hr: config.flatpickrConfig?.time_24hr ?? time24hr,
         };
 
         setInstance(this.container, this); // TODO: remove in 5.0
@@ -104,7 +106,7 @@ class DateTimePicker {
         }
     }
 
-    onKeyUp(isMinute, event) {
+    onKeyUp(type, event) {
         const inputValue = event.target.value;
 
         if (inputValue.length === 0) {
@@ -120,10 +122,16 @@ class DateTimePicker {
                 return;
             }
 
-            if (isMinute) {
-                flatpickrDate.setMinutes(value);
-            } else {
-                flatpickrDate.setHours(value);
+            switch (type) {
+                case 'hours':
+                    flatpickrDate.setHours(value);
+                    break;
+                case 'minutes':
+                    flatpickrDate.setMinutes(value);
+                    break;
+                case 'seconds':
+                    flatpickrDate.setSeconds(value);
+                    break;
             }
 
             if (this.flatpickrInstance.config.minDate?.getTime() > flatpickrDate.getTime()) {
@@ -150,8 +158,11 @@ class DateTimePicker {
         );
 
         if (this.flatpickrInstance.config.enableTime) {
-            this.flatpickrInstance.minuteElement.addEventListener('keyup', this.onKeyUp.bind(this, true), false);
-            this.flatpickrInstance.hourElement.addEventListener('keyup', this.onKeyUp.bind(this, false), false);
+            this.flatpickrInstance.hourElement.addEventListener('keyup', this.onKeyUp.bind(this, 'hours'), false);
+            this.flatpickrInstance.minuteElement.addEventListener('keyup', this.onKeyUp.bind(this, 'minutes'), false);
+            if (this.flatpickrInstance.secondElement !== undefined) {
+                this.flatpickrInstance.secondElement.addEventListener('keyup', this.onKeyUp.bind(this, 'seconds'), false);
+            }
         }
     }
 }

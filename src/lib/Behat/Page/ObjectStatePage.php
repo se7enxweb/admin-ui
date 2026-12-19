@@ -23,20 +23,25 @@ class ObjectStatePage extends Page
     /** @var string */
     private $expectedObjectStateName;
 
-    /** @var \Ibexa\Contracts\Core\Repository\Repository */
+    /** @var Repository */
     private $repository;
 
     /** @var mixed */
     private $expectedObjectStateId;
 
-    public function __construct(Session $session, Router $router, Repository $repository)
-    {
+    public function __construct(
+        Session $session,
+        Router $router,
+        Repository $repository
+    ) {
         parent::__construct($session, $router);
         $this->repository = $repository;
     }
 
-    public function hasAttribute($label, $value)
-    {
+    public function hasAttribute(
+        $label,
+        $value
+    ) {
         return $this->getHTMLPage()
                 ->findAll($this->getLocator('objectStateAttribute'))
                 ->getByCriterion(new ChildElementTextCriterion($this->getLocator('label'), $label))
@@ -60,7 +65,7 @@ class ObjectStatePage extends Page
     public function setExpectedObjectStateName(string $objectStateName)
     {
         $this->expectedObjectStateName = $objectStateName;
-        $this->getHTMLPage()->setTimeout(3)->waitUntil(function () use ($objectStateName) {
+        $this->getHTMLPage()->setTimeout(3)->waitUntil(function () use ($objectStateName): bool {
             return $this->getObjectState($objectStateName) !== null;
         }, sprintf('Object state %s was not found', $objectStateName));
 
@@ -95,7 +100,7 @@ class ObjectStatePage extends Page
 
     private function getObjectState(string $objectStateName): ?ObjectState
     {
-        return $this->repository->sudo(static function (Repository $repository) use ($objectStateName) {
+        return $this->repository->sudo(static function (Repository $repository) use ($objectStateName): ?ObjectState {
             foreach ($repository->getObjectStateService()->loadObjectStateGroups() as $group) {
                 foreach ($repository->getObjectStateService()->loadObjectStates($group) as $objectState) {
                     if ($objectState->getName() === $objectStateName) {

@@ -1,4 +1,8 @@
 ibexa:
     system:
         default:
-            languages: [ eng-GB, ger-DE ]
+            languages: [ eng-GB, ger-DE, eng-US ]
+            content_type_field_type_groups:
+                configurations:
+                    vectorizable_fields: [ezstring, eztext]
+                    datetime_fields: [ezdatetime]

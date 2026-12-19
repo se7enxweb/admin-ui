@@ -26,7 +26,7 @@ class MapLocation extends FieldTypeComponent
         $expectedLatitude = $parameters['latitude'];
 
         $this->getHTMLPage()->setTimeout(self::OPEN_STREET_MAP_TIMEOUT)->waitUntil(
-            function () use ($expectedLatitude, $expectedLongitude) {
+            function () use ($expectedLatitude, $expectedLongitude): bool {
                 $currentValue = $this->getValue();
 
                 return $currentValue['latitude'] === $expectedLatitude && $currentValue['longitude'] === $expectedLongitude;
@@ -117,8 +117,10 @@ class MapLocation extends FieldTypeComponent
         ];
     }
 
-    private function setSpecificCoordinate(string $coordinateName, string $value): void
-    {
+    private function setSpecificCoordinate(
+        string $coordinateName,
+        string $value
+    ): void {
         $fieldSelector = CSSLocatorBuilder::base($this->parentLocator)
             ->withDescendant($this->getLocator($coordinateName))
             ->build()

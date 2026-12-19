@@ -1,6 +1,7 @@
 (function (global, doc, ibexa) {
     const SELECTOR_FIELD = '.ibexa-field-edit--ezfloat';
     const SELECTOR_ERROR_NODE = `${SELECTOR_FIELD} .ibexa-form-error`;
+    const SELECTOR_LABEL = '.ibexa-field-edit__label';
 
     class EzFloatValidator extends ibexa.BaseFieldValidator {
         /**
@@ -14,12 +15,13 @@
         validateFloat(event) {
             const isRequired = event.target.required;
             const value = +event.target.value;
-            const isEmpty = !event.target.value && event.target.value !== '0';
-            const isFloat = Number.isInteger(value) || value % 1 !== 0;
+            const { badInput } = event.target.validity;
+            const isEmpty = !badInput && !event.target.value && event.target.value !== '0';
+            const isFloat = !badInput && (Number.isInteger(value) || value % 1 !== 0);
             const isLess = value < parseFloat(event.target.getAttribute('min'));
             const isGreater = value > parseFloat(event.target.getAttribute('max'));
             const isError = (isEmpty && isRequired) || (!isEmpty && (!isFloat || isLess || isGreater));
-            const label = event.target.closest(SELECTOR_FIELD).querySelector('.ibexa-field-edit__label').innerHTML;
+            const label = event.target.closest(SELECTOR_FIELD).querySelector(SELECTOR_LABEL).innerText;
             const result = { isError };
 
             if (isEmpty) {
@@ -49,6 +51,7 @@
                 eventName: 'blur',
                 callback: 'validateFloat',
                 errorNodeSelectors: [SELECTOR_ERROR_NODE],
+                invalidStateSelectors: [SELECTOR_LABEL],
             },
         ],
     });

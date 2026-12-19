@@ -13,11 +13,13 @@ use Ibexa\AdminUi\Form\Factory\FormFactory;
 use Ibexa\AdminUi\Form\SubmitHandler;
 use Ibexa\AdminUi\Pagination\Pagerfanta\ContentDraftAdapter;
 use Ibexa\AdminUi\UI\Dataset\DatasetFactory;
+use Ibexa\AdminUi\UI\Value\Content\ContentDraftInterface;
 use Ibexa\AdminUi\UI\Value\Content\VersionId;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\Core\Repository\ContentService;
 use Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface;
 use Pagerfanta\Pagerfanta;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -25,19 +27,19 @@ class ContentDraftController extends Controller
 {
     private const PAGINATION_PARAM_NAME = 'page';
 
-    /** @var \Ibexa\Contracts\Core\Repository\ContentService */
+    /** @var ContentService */
     private $contentService;
 
-    /** @var \Ibexa\AdminUi\UI\Dataset\DatasetFactory */
+    /** @var DatasetFactory */
     private $datasetFactory;
 
-    /** @var \Ibexa\AdminUi\Form\Factory\FormFactory */
+    /** @var FormFactory */
     private $formFactory;
 
-    /** @var \Ibexa\AdminUi\Form\SubmitHandler */
+    /** @var SubmitHandler */
     private $submitHandler;
 
-    /** @var \Ibexa\Contracts\Core\SiteAccess\ConfigResolverInterface */
+    /** @var ConfigResolverInterface */
     private $configResolver;
 
     public function __construct(
@@ -55,9 +57,9 @@ class ContentDraftController extends Controller
     }
 
     /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
+     * @param Request $request
      *
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return Response
      */
     public function listAction(Request $request): Response
     {
@@ -80,9 +82,9 @@ class ContentDraftController extends Controller
     }
 
     /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
+     * @param Request $request
      *
-     * @return \Symfony\Component\HttpFoundation\Response
+     * @return Response
      */
     public function removeAction(Request $request): Response
     {
@@ -90,7 +92,7 @@ class ContentDraftController extends Controller
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
-            $result = $this->submitHandler->handle($form, function (ContentRemoveData $data) {
+            $result = $this->submitHandler->handle($form, function (ContentRemoveData $data): RedirectResponse {
                 foreach (array_keys($data->getVersions()) as $version) {
                     $versionId = VersionId::fromString($version);
 
@@ -114,14 +116,14 @@ class ContentDraftController extends Controller
     }
 
     /**
-     * @param \Pagerfanta\Pagerfanta $pagerfanta
+     * @param Pagerfanta $pagerfanta
      *
-     * @return \Ibexa\AdminUi\Form\Data\Content\Draft\ContentRemoveData
+     * @return ContentRemoveData
      */
     private function createContentRemoveData(Pagerfanta $pagerfanta): ContentRemoveData
     {
         $versions = [];
-        /** @var \Ibexa\AdminUi\UI\Value\Content\ContentDraftInterface $contentDraft */
+        /** @var ContentDraftInterface $contentDraft */
         foreach ($pagerfanta->getCurrentPageResults() as $contentDraft) {
             if ($contentDraft->isAccessible()) {
                 $versions[] = $contentDraft->getVersionId();
@@ -129,7 +131,7 @@ class ContentDraftController extends Controller
         }
 
         return new ContentRemoveData(
-            array_combine($versions, array_fill_keys($versions, false))
+            array_fill_keys($versions, false)
         );
     }
 }

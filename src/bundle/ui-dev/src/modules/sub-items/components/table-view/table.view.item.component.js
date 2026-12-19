@@ -6,6 +6,7 @@ import { createCssClassNames } from '../../../common/helpers/css.class.names';
 
 const { ibexa, Translator } = window;
 const { formatShortDateTime } = ibexa.helpers.timezone;
+const { getContentTypeData } = ibexa.helpers.contentType;
 
 export default class TableViewItemComponent extends PureComponent {
     constructor(props) {
@@ -15,11 +16,13 @@ export default class TableViewItemComponent extends PureComponent {
         this.enablePriorityInput = this.enablePriorityInput.bind(this);
         this.handleSubmit = this.handleSubmit.bind(this);
         this.handleCancel = this.handleCancel.bind(this);
+        this.handlePriorityInputKeyDown = this.handlePriorityInputKeyDown.bind(this);
         this.handleEdit = this.handleEdit.bind(this);
         this.onSelectCheckboxChange = this.onSelectCheckboxChange.bind(this);
         this.setPriorityInputRef = this.setPriorityInputRef.bind(this);
         this.getLanguageSelectorData = this.getLanguageSelectorData.bind(this);
         this.editItem = this.editItem.bind(this);
+        this.checkIfCanEdit = this.checkIfCanEdit.bind(this);
 
         this._refPriorityInput = null;
 
@@ -96,6 +99,24 @@ export default class TableViewItemComponent extends PureComponent {
             priorityInputEnabled: false,
             startingPriorityValue: this._refPriorityInput.value,
         }));
+    }
+
+    /**
+     * Handles priority input keyboard events.
+     * Submits the new priority value on Enter and cancels the update on Escape.
+     *
+     * @method handlePriorityInputKeyDown
+     * @param {Event} event
+     * @memberof TableViewItemComponent
+     */
+    handlePriorityInputKeyDown(event) {
+        if (event.key === 'Enter') {
+            this.handleSubmit(event);
+            this._refPriorityInput.blur();
+        } else if (event.key === 'Escape') {
+            this.handleCancel(event);
+            this._refPriorityInput.blur();
+        }
     }
 
     /**
@@ -193,12 +214,14 @@ export default class TableViewItemComponent extends PureComponent {
             type: 'number',
             defaultValue: this.state.priorityValue,
             onChange: this.storePriorityValue,
+            onKeyDown: this.handlePriorityInputKeyDown,
         };
         const priorityWrapperAttrs = {};
         const innerWrapperAttrs = {};
 
         if (!this.state.priorityInputEnabled) {
             delete inputAttrs.defaultValue;
+            delete inputAttrs.onKeyDown;
             inputAttrs.value = this.state.priorityValue;
             priorityWrapperAttrs.onClick = this.enablePriorityInput;
             innerWrapperAttrs.hidden = true;
@@ -410,18 +433,43 @@ export default class TableViewItemComponent extends PureComponent {
         };
     }
 
+    checkIfCanEdit(item) {
+        const editPermissions = item.permissions?.edit;
+        const contentTypeData = getContentTypeData(item.content._info.contentType.identifier);
+
+        if (!editPermissions) {
+            return false;
+        }
+
+        if (!editPermissions.hasAccess) {
+            return false;
+        }
+
+        if (!editPermissions.restrictedContentTypeIds.length) {
+            return editPermissions.hasAccess;
+        }
+
+        return editPermissions.restrictedContentTypeIds.includes(contentTypeData.id.toString());
+    }
+
     componentDidMount() {
         ibexa.helpers.table.parseCheckbox('.c-table-view-item__cell .ibexa-input--checkbox', 'c-table-view-item--active');
     }
 
     render() {
-        const { isSelected, showScrollShadowRight } = this.props;
+        const { isSelected, showScrollShadowRight, item } = this.props;
+        const canEdit = this.checkIfCanEdit(item);
         const editLabel = Translator.trans(/*@Desc("Edit")*/ 'edit_item_btn.label', {}, 'ibexa_sub_items');
         const actionCellClassName = createCssClassNames({
             'ibexa-table__cell': true,
             'c-table-view-item__cell': true,
             'c-table-view-item__cell--actions': true,
             'c-table-view-item__cell--shadow-left': showScrollShadowRight,
+        });
+        const editBtnClassName = createCssClassNames({
+            'c-table-view-item__btn': true,
+            'c-table-view-item__btn--edit': true,
+            'c-table-view-item__btn--disabled': !canEdit,
         });
 
         return (
@@ -439,9 +487,10 @@ export default class TableViewItemComponent extends PureComponent {
                     <span
                         title={editLabel}
                         data-extra-classes="c-table-view-item__tooltip"
-                        onClick={this.handleEdit}
-                        className="c-table-view-item__btn c-table-view-item__btn--edit"
+                        onClick={canEdit ? this.handleEdit : () => {}}
+                        className={editBtnClassName}
                         tabIndex={-1}
+                        role="button"
                     >
                         <div className="c-table-view-item__btn-inner">
                             <Icon name="edit" extraClasses="ibexa-icon--small-medium" />

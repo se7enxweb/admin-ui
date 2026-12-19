@@ -24,7 +24,10 @@ use Ibexa\AdminUi\Behat\Component\TranslationDialog;
 use Ibexa\AdminUi\Behat\Component\UniversalDiscoveryWidget;
 use Ibexa\AdminUi\Behat\Component\UpperMenu;
 use Ibexa\Behat\Browser\Element\Condition\ElementExistsCondition;
+use Ibexa\Behat\Browser\Element\Criterion\ElementAttributeCriterion;
 use Ibexa\Behat\Browser\Element\Criterion\ElementTextCriterion;
+use Ibexa\Behat\Browser\Exception\TimeoutException;
+use Ibexa\Behat\Browser\Locator\CSSLocator;
 use Ibexa\Behat\Browser\Locator\VisibleCSSLocator;
 use Ibexa\Behat\Browser\Page\Page;
 use Ibexa\Behat\Browser\Routing\Router;
@@ -33,54 +36,56 @@ use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
 use Ibexa\Contracts\Core\Repository\Values\Content\URLAlias;
 use PHPUnit\Framework\Assert;
+use Symfony\Component\Filesystem\Exception\IOExceptionInterface;
+use Symfony\Component\Filesystem\Filesystem;
 
 class ContentViewPage extends Page
 {
-    /** @var \Ibexa\AdminUi\Behat\Component\ContentActionsMenu Element representing the right menu */
+    /** @var ContentActionsMenu Element representing the right menu */
     private $contentActionsMenu;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\SubItemsList */
+    /** @var SubItemsList */
     private $subItemList;
 
     /** @var string */
     private $locationPath;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\ContentTypePicker */
+    /** @var ContentTypePicker */
     private $contentTypePicker;
 
     /** @var string */
     private $expectedContentType;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\LanguagePicker */
+    /** @var LanguagePicker */
     private $languagePicker;
 
     /** @var string */
     private $expectedContentName;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\Dialog */
+    /** @var Dialog */
     private $dialog;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\TranslationDialog */
+    /** @var TranslationDialog */
     private $translationDialog;
 
     private $route;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\Breadcrumb */
+    /** @var Breadcrumb */
     private $breadcrumb;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\ContentItemAdminPreview */
+    /** @var ContentItemAdminPreview */
     private $contentItemAdminPreview;
 
-    /** @var \Ibexa\Contracts\Core\Repository\Repository */
+    /** @var Repository */
     private $repository;
 
     /** @var \Ibexa\Behat\Core\Behat\ArgumentParser; */
     private $argumentParser;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\UniversalDiscoveryWidget */
+    /** @var UniversalDiscoveryWidget */
     private $universalDiscoveryWidget;
 
-    /** @var \Ibexa\AdminUi\Behat\Component\IbexaDropdown */
+    /** @var IbexaDropdown */
     private $ibexaDropdown;
 
     private UpperMenu $upperMenu;
@@ -131,8 +136,10 @@ class ContentViewPage extends Page
         $this->tableBuilder = $tableBuilder;
     }
 
-    public function startCreatingContent(string $contentTypeName, ?string $language = null)
-    {
+    public function startCreatingContent(
+        string $contentTypeName,
+        ?string $language = null
+    ) {
         $this->contentActionsMenu->clickButton('Create content');
         $this->contentTypePicker->verifyIsLoaded();
         if ($language !== null) {
@@ -179,8 +186,10 @@ class ContentViewPage extends Page
         $this->universalDiscoveryWidget->confirm();
     }
 
-    public function addTranslation(string $language, string $base): void
-    {
+    public function addTranslation(
+        string $language,
+        string $base
+    ): void {
         $this->getHTMLPage()->find($this->getLocator('addTranslationButton'))->click();
         $this->translationDialog->verifyIsLoaded();
         $this->translationDialog->selectNewTranslation($language);
@@ -287,8 +296,11 @@ class ContentViewPage extends Page
         $this->dialog->confirm();
     }
 
-    public function verifyFieldHasValues(string $fieldLabel, array $expectedFieldValues, ?string $fieldTypeIdentifier)
-    {
+    public function verifyFieldHasValues(
+        string $fieldLabel,
+        array $expectedFieldValues,
+        ?string $fieldTypeIdentifier
+    ) {
         $this->contentItemAdminPreview->verifyFieldHasValues($fieldLabel, $expectedFieldValues, $fieldTypeIdentifier);
     }
 
@@ -305,19 +317,32 @@ class ContentViewPage extends Page
         return $this->getHTMLPage()->find($this->getLocator('isBookmarked'))->isVisible();
     }
 
-    public function createNewUrlAlias(string $path, string $languageName, bool $redirect): void
-    {
-        $this->getHTMLPage()->find($this->getLocator('addUrlAliasButton'))->click();
+    public function createNewUrlAlias(
+        string $path,
+        string $languageName,
+        bool $redirect
+    ): void {
+        $this->getHTMLPage()->setTimeout(3)->find($this->getLocator('addUrlAliasButton'))->click();
         $this->createUrlAliasModal->createNewUrlAlias($path, $languageName, $redirect);
     }
 
-    public function isUrlAliasOnTheList(string $path, string $type): bool
-    {
-        /** @var \Ibexa\Behat\Browser\Locator\CSSLocator $locator */
+    public function isUrlAliasOnTheList(
+        string $path,
+        string $type
+    ): bool {
+        /** @var CSSLocator $locator */
         $locator = $this->getLocator('customUrlAliasesTable');
-        $customUrlAliasesTable = $this->tableBuilder->newTable()->withParentLocator($locator)->build();
 
-        return $customUrlAliasesTable->hasElement(['URL' => $path, 'Type' => $type]);
+        try {
+            $this->getHTMLPage()->setTimeout(10)->waitUntil(function () use ($locator, $path, $type): bool {
+                return $this->tableBuilder->newTable()->withParentLocator($locator)->build()
+                    ->hasElement(['URL' => $path, 'Type' => $type]);
+            }, sprintf('Url alias "%s" with type "%s" not found in 10 seconds', $path, $type));
+        } catch (TimeoutException $e) {
+            return false;
+        }
+
+        return true;
     }
 
     protected function specifyLocators(): array
@@ -337,6 +362,8 @@ class ContentViewPage extends Page
             new VisibleCSSLocator('addUrlAliasButton', '#ibexa-tab-location-view-urls [data-bs-target="#ibexa-modal--custom-url-alias"]'),
             new VisibleCSSLocator('customUrlAliasesTable', '#ibexa-tab-location-view-urls .ibexa-table'),
             new VisibleCSSLocator('alertTitle', '.ibexa-alert__title'),
+            new VisibleCSSLocator('selectHideMode', '.form-check .ibexa-input--radio'),
+            new VisibleCSSLocator('cancelScheduleButton', '.ibexa-btn--schedule-hide-cancel'),
         ];
     }
 
@@ -352,7 +379,7 @@ class ContentViewPage extends Page
 
     private function getContentData(string $locationPath): array
     {
-        return $this->repository->sudo(function (Repository $repository) use ($locationPath) {
+        return $this->repository->sudo(function (Repository $repository) use ($locationPath): array {
             $content = $this->loadContent($repository, $locationPath);
 
             return [
@@ -364,9 +391,11 @@ class ContentViewPage extends Page
         });
     }
 
-    private function loadContent(Repository $repository, string $locationPath): Content
-    {
-        $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($repository, $locationPath) {
+    private function loadContent(
+        Repository $repository,
+        string $locationPath
+    ): Content {
+        $this->getHTMLPage()->setTimeout(3)->waitUntil(static function () use ($repository, $locationPath): bool {
             $urlAlias = $repository->getURLAliasService()->lookup($locationPath);
 
             return URLAlias::LOCATION === $urlAlias->type;
@@ -383,5 +412,43 @@ class ContentViewPage extends Page
     public function verifyMessage(string $expectedMessage): void
     {
         $this->getHTMLPage()->setTimeout(3)->find($this->getLocator('alertTitle'))->assert()->textEquals($expectedMessage);
+    }
+
+    public function selectHideOption(string $viewMode): void
+    {
+        $this->getHTMLPage()
+            ->findAll($this->getLocator('selectHideMode'))
+            ->getByCriterion(new ElementAttributeCriterion('value', $viewMode))->click();
+    }
+
+    public function verifyMessageContains(string $alertMessage): void
+    {
+        $this->getHTMLPage()->find($this->getLocator('alertTitle'))->assert()->textContains($alertMessage);
+    }
+
+    public function runScheduledJobs(): void
+    {
+        shell_exec('bin/console ibexa:scheduled:run');
+    }
+
+    public function clearBehatCacheDirectory(): void
+    {
+        $filesystem = new Filesystem();
+        $cacheDir = getcwd() . \DIRECTORY_SEPARATOR . 'var' . \DIRECTORY_SEPARATOR . 'cache';
+
+        try {
+            $filesystem->remove($cacheDir);
+            $this->getHTMLPage()->setTimeout(5);
+            $this->getSession()->reload();
+        } catch (IOExceptionInterface $exception) {
+            throw new \Exception('Error while clearing cache: ' . $exception->getMessage());
+        }
+    }
+
+    public function cancelScheduledHiding(): void
+    {
+        $this->getHTMLPage()->find($this->getLocator('cancelScheduleButton'))->click();
+        $this->dialog->verifyIsLoaded();
+        $this->dialog->confirm();
     }
 }

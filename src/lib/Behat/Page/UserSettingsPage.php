@@ -26,8 +26,13 @@ class UserSettingsPage extends Page
 
     private IbexaDropdown $ibexaDropdown;
 
-    public function __construct(Session $session, Router $router, ContentActionsMenu $contentActionsMenu, TableNavigationTab $tableNavigationTab, IbexaDropdown $ibexaDropdown)
-    {
+    public function __construct(
+        Session $session,
+        Router $router,
+        ContentActionsMenu $contentActionsMenu,
+        TableNavigationTab $tableNavigationTab,
+        IbexaDropdown $ibexaDropdown
+    ) {
         parent::__construct($session, $router);
         $this->contentActionsMenu = $contentActionsMenu;
         $this->tableNavigationTab = $tableNavigationTab;
@@ -110,6 +115,15 @@ class UserSettingsPage extends Page
     {
         $this->contentActionsMenu->verifyIsLoaded();
         $this->getHTMLPage()->find($this->getLocator('helpCenterValueDropdown'))->click();
+        $this->ibexaDropdown->verifyIsLoaded();
         $this->ibexaDropdown->selectOption('Disabled');
+    }
+
+    public function enableHelpCenter(): void
+    {
+        $this->contentActionsMenu->verifyIsLoaded();
+        $this->getHTMLPage()->find($this->getLocator('helpCenterValueDropdown'))->click();
+        $this->ibexaDropdown->verifyIsLoaded();
+        $this->ibexaDropdown->selectOption('Enabled');
     }
 }

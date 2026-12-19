@@ -21,8 +21,10 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class RoleAssignmentCreateType extends AbstractType
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
-    {
+    public function buildForm(
+        FormBuilderInterface $builder,
+        array $options
+    ) {
         $builder
             ->add(
                 'groups',
@@ -65,7 +67,7 @@ class RoleAssignmentCreateType extends AbstractType
                     RoleAssignmentCreateData::LIMITATION_TYPE_SECTION => RoleAssignmentCreateData::LIMITATION_TYPE_SECTION,
                     RoleAssignmentCreateData::LIMITATION_TYPE_LOCATION => RoleAssignmentCreateData::LIMITATION_TYPE_LOCATION,
                 ],
-                'choice_name' => static function ($value) {
+                'choice_name' => static function ($value): string {
                     return $value;
                 },
             ])

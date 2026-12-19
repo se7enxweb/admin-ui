@@ -78,14 +78,18 @@ class UniversalDiscoveryWidget extends Component
         return $this->getHTMLPage()->setTimeout(0)->findAll($this->getLocator('multiselect'))->any();
     }
 
-    protected function addItemToMultiSelection(string $itemName, int $level): void
-    {
+    protected function addItemToMultiSelection(
+        string $itemName,
+        int $level
+    ): void {
         $treeElementsLocator = new CSSLocator('', sprintf($this->getLocator('treeLevelElementsFormat')->getSelector(), $level));
         $this->getHTMLPage()->findAll($treeElementsLocator)->getByCriterion(new ElementTextCriterion($itemName))->find($this->getLocator('input'))->click();
     }
 
-    protected function selectTreeBranch(string $itemName, int $level): void
-    {
+    protected function selectTreeBranch(
+        string $itemName,
+        int $level
+    ): void {
         $treeLevelLocator = new VisibleCSSLocator('treeLevelLocator', sprintf($this->getLocator('treeLevelElementsFormat')->getSelector(), $level));
         $this->getHTMLPage()->setTimeout(self::LONG_TIMEOUT)->find($treeLevelLocator)->assert()->isVisible();
 
@@ -112,7 +116,7 @@ class UniversalDiscoveryWidget extends Component
 
         if ($willNextLevelBeReloaded) {
             // Wait until the items displayed previously disappear or change
-            $this->getHTMLPage()->setTimeout(self::LONG_TIMEOUT)->waitUntil(function () use ($currentItems, $level) {
+            $this->getHTMLPage()->setTimeout(self::LONG_TIMEOUT)->waitUntil(function () use ($currentItems, $level): bool {
                 return !$this->isNextLevelDisplayed($level) || $this->getItemsFromLevel($level + 1) !== $currentItems;
             }, 'Items in UDW did not refresh correctly');
         }
@@ -123,7 +127,7 @@ class UniversalDiscoveryWidget extends Component
         $levelItemsSelector = new CSSLocator('css', sprintf($this->getLocator('treeLevelElementsFormat')->getSelector(), $level));
 
         return $this->getHTMLPage()->setTimeout(self::LONG_TIMEOUT)->findAll($levelItemsSelector)->map(
-            static function (ElementInterface $element) {
+            static function (ElementInterface $element): string {
                 return $element->getText();
             }
         );
@@ -132,7 +136,7 @@ class UniversalDiscoveryWidget extends Component
     public function bookmarkContentItem(): void
     {
         $this->getHTMLPage()->setTimeout(3)->find($this->getLocator('bookmarkButton'))->click();
-        $this->getHTMLPage()->setTimeout(3)->waitUntil(function () {
+        $this->getHTMLPage()->setTimeout(3)->waitUntil(function (): bool {
             return $this->isBookmarked();
         }, 'The icon did not change to bookmarked one');
     }

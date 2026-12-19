@@ -12,8 +12,12 @@ use Ibexa\Contracts\Core\Repository\ContentTypeService;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Contracts\Core\Repository\Values\User\Limitation\ContentTypeLimitation;
+use Ibexa\Core\Repository\Values\ContentType\ContentType as CoreContentType;
+use Ibexa\Core\Repository\Values\ContentType\ContentTypeGroup;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Form\Forms;
 
 class ContentTypeLimitationMapperTest extends TestCase
 {
@@ -21,13 +25,13 @@ class ContentTypeLimitationMapperTest extends TestCase
     private const EXAMPLE_CONTENT_TYPE_ID_B = 2;
     private const EXAMPLE_CONTENT_TYPE_ID_C = 3;
 
-    /** @var \Ibexa\Contracts\Core\Repository\ContentTypeService|\PHPUnit\Framework\MockObject\MockObject */
+    /** @var ContentTypeService|MockObject */
     private $contentTypeService;
 
-    /** @var \Psr\Log\LoggerInterface|\PHPUnit\Framework\MockObject\MockObject */
+    /** @var LoggerInterface|MockObject */
     private $logger;
 
-    /** @var \Ibexa\AdminUi\Limitation\Mapper\ContentTypeLimitationMapper */
+    /** @var ContentTypeLimitationMapper */
     private $mapper;
 
     protected function setUp(): void
@@ -87,6 +91,50 @@ class ContentTypeLimitationMapperTest extends TestCase
         ]));
 
         $this->assertEmpty($actual);
+    }
+
+    public function testMapLimitationFormDistinguishesContentTypesWithSameName(): void
+    {
+        $group = new ContentTypeGroup(['id' => 1, 'identifier' => 'Content']);
+
+        $contentTypeService = $this->createStub(ContentTypeService::class);
+        $contentTypeService
+            ->method('loadContentTypeGroups')
+            ->willReturn([$group]);
+        $contentTypeService
+            ->method('loadContentTypes')
+            ->willReturn([
+                $this->createContentType(self::EXAMPLE_CONTENT_TYPE_ID_A, 'project_a', 'Projects'),
+                $this->createContentType(self::EXAMPLE_CONTENT_TYPE_ID_B, 'project_b', 'Projects'),
+                $this->createContentType(self::EXAMPLE_CONTENT_TYPE_ID_C, 'article', 'Article'),
+            ]);
+
+        $form = Forms::createFormFactory()->createBuilder()->getForm();
+
+        $mapper = new ContentTypeLimitationMapper($contentTypeService);
+        $mapper->mapLimitationForm($form, new ContentTypeLimitation());
+
+        self::assertSame(
+            [
+                'Article' => self::EXAMPLE_CONTENT_TYPE_ID_C,
+                'Projects (project_a)' => self::EXAMPLE_CONTENT_TYPE_ID_A,
+                'Projects (project_b)' => self::EXAMPLE_CONTENT_TYPE_ID_B,
+            ],
+            $form->get('limitationValues')->getConfig()->getOption('choices')
+        );
+    }
+
+    private function createContentType(
+        int $id,
+        string $identifier,
+        string $name
+    ): CoreContentType {
+        return new CoreContentType([
+            'id' => $id,
+            'identifier' => $identifier,
+            'mainLanguageCode' => 'eng-GB',
+            'names' => ['eng-GB' => $name],
+        ]);
     }
 }
 

@@ -84,7 +84,7 @@ final class ContentProxyCreateDraftListenerTest extends TestCase
         $content = $this->createMock(Content::class);
         $content
             ->method('__get')
-            ->will($this->returnCallback(static function ($argument) use ($contentInfo) {
+            ->will($this->returnCallback(static function ($argument) use ($contentInfo): ?ContentInfo {
                 if ($argument === 'contentInfo') {
                     return $contentInfo;
                 }
@@ -262,8 +262,10 @@ final class ContentProxyCreateDraftListenerTest extends TestCase
         ]);
     }
 
-    private function getFieldDefinition(string $identifier = 'identifier', bool $isTranslatable = false): FieldDefinition
-    {
+    private function getFieldDefinition(
+        string $identifier = 'identifier',
+        bool $isTranslatable = false
+    ): FieldDefinition {
         return new FieldDefinition([
             'identifier' => $identifier,
             'defaultValue' => $this->createMock(Value::class),

@@ -14,7 +14,7 @@ use Ibexa\AdminUi\Behat\Page\AdminUpdateItemPage;
 
 class AdminUpdateContext implements Context
 {
-    /** @var \Ibexa\AdminUi\Behat\Page\AdminUpdateItemPage */
+    /** @var AdminUpdateItemPage */
     private $adminUpdateItemPage;
 
     public function __construct(AdminUpdateItemPage $adminUpdateItemPage)
@@ -31,5 +31,13 @@ class AdminUpdateContext implements Context
         foreach ($table->getHash() as $row) {
             $this->adminUpdateItemPage->fillFieldWithValue($row['label'], $row['value']);
         }
+    }
+
+    /**
+     * @When I press Enter in the :fieldName field
+     */
+    public function iPressEnterInField(string $fieldName): void
+    {
+        $this->adminUpdateItemPage->pressEnterInField($fieldName);
     }
 }

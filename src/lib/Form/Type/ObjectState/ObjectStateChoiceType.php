@@ -16,11 +16,11 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ObjectStateChoiceType extends AbstractType
 {
-    /** @var \Ibexa\Contracts\Core\Repository\ObjectStateService */
+    /** @var ObjectStateService */
     protected $objectStateService;
 
     /**
-     * @param \Ibexa\Contracts\Core\Repository\ObjectStateService $objectStateService
+     * @param ObjectStateService $objectStateService
      */
     public function __construct(ObjectStateService $objectStateService)
     {
@@ -36,7 +36,7 @@ class ObjectStateChoiceType extends AbstractType
     {
         $resolver
             ->setDefaults([
-                'choice_loader' => new CallbackChoiceLoader(function () {
+                'choice_loader' => new CallbackChoiceLoader(function (): array {
                     $objectStates = [];
                     $objectStateGroups = $this->objectStateService->loadObjectStateGroups();
                     foreach ($objectStateGroups as $objectStateGroup) {

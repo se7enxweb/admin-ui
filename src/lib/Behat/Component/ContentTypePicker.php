@@ -19,8 +19,10 @@ class ContentTypePicker extends Component
 
     public const MINIMUM_ITEMS_COUNT_FOR_SEARCH_INPUT = 10;
 
-    public function __construct(Session $session, IbexaDropdown $ibexaDropdown)
-    {
+    public function __construct(
+        Session $session,
+        IbexaDropdown $ibexaDropdown
+    ) {
         parent::__construct($session);
         $this->ibexaDropdown = $ibexaDropdown;
     }
@@ -31,7 +33,7 @@ class ContentTypePicker extends Component
         if ($countBeforeFiltering > self::MINIMUM_ITEMS_COUNT_FOR_SEARCH_INPUT) {
             $this->getHTMLPage()->find($this->getLocator('filterInput'))->clear();
             $this->getHTMLPage()->find($this->getLocator('filterInput'))->setValue($contentTypeName);
-            $this->getHTMLPage()->setTimeout(3)->waitUntil(function () use ($countBeforeFiltering) {
+            $this->getHTMLPage()->setTimeout(3)->waitUntil(function () use ($countBeforeFiltering): bool {
                 return $this->getDisplayedItemsCount() < $countBeforeFiltering;
             }, 'The number of displayed content types did not decrease after filtering.');
         }

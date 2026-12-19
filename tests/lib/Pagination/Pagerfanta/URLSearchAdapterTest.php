@@ -14,11 +14,12 @@ use Ibexa\Contracts\Core\Repository\Values\URL\Query\SortClause;
 use Ibexa\Contracts\Core\Repository\Values\URL\SearchResult;
 use Ibexa\Contracts\Core\Repository\Values\URL\URL;
 use Ibexa\Contracts\Core\Repository\Values\URL\URLQuery;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 class URLSearchAdapterTest extends TestCase
 {
-    /** @var \Ibexa\Contracts\Core\Repository\URLService|\PHPUnit\Framework\MockObject\MockObject */
+    /** @var URLService|MockObject */
     private $urlService;
 
     protected function setUp(): void
@@ -38,7 +39,7 @@ class URLSearchAdapterTest extends TestCase
         $this->urlService
             ->expects($this->once())
             ->method('findUrls')
-            ->willReturnCallback(function (URLQuery $q) use ($query, $searchResults) {
+            ->willReturnCallback(function (URLQuery $q) use ($query, $searchResults): SearchResult {
                 $this->assertEquals($query->filter, $q->filter);
                 $this->assertEquals($query->sortClauses, $q->sortClauses);
                 $this->assertEquals(0, $q->offset);
@@ -70,7 +71,7 @@ class URLSearchAdapterTest extends TestCase
         $this->urlService
             ->expects($this->once())
             ->method('findUrls')
-            ->willReturnCallback(function (URLQuery $q) use ($query, $limit, $offset, $searchResults) {
+            ->willReturnCallback(function (URLQuery $q) use ($query, $limit, $offset, $searchResults): SearchResult {
                 $this->assertEquals($query->filter, $q->filter);
                 $this->assertEquals($query->sortClauses, $q->sortClauses);
                 $this->assertEquals($limit, $q->limit);

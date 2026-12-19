@@ -11,7 +11,6 @@ on:
             - "**.tsx"
             - "**.scss"
         branches:
-            - main
             - '[0-9]+.[0-9]+'
     pull_request:
         paths:
@@ -26,13 +25,13 @@ on:
 jobs:
     frontend-test:
         name: Frontend build test
-        runs-on: 'ubuntu-24.04'
+        runs-on: 'blacksmith-4vcpu-ubuntu-2604'
         timeout-minutes: 5
 
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
+            - uses: actions/setup-node@v7
               with:
-                  node-version: '20'
+                  node-version: '22'
             - run: yarn install
             - run: yarn test

@@ -85,5 +85,7 @@
         "branch-alias": {
             "dev-main": "5.0.x-dev"
         }
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

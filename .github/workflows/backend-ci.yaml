@@ -135,7 +135,7 @@ jobs:
 
     services:
       mysql:
-        image: ghcr.io/ibexa/core/mysql
+        image: ${{ github.repository_owner == 'ibexa' && 'ghcr.io/ibexa/core/mysql' || 'mysql:8.0' }}
         ports:
           - 3306/tcp
         env:

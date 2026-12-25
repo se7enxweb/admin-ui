@@ -16,7 +16,7 @@ on:
 jobs:
   cs-fix:
     name: Run code style check
-    runs-on: "blacksmith-4vcpu-ubuntu-2604"
+    runs-on: ${{ github.repository_owner == 'ibexa' && 'blacksmith-4vcpu-ubuntu-2604' || 'ubuntu-latest' }}
     strategy:
       matrix:
         php:
@@ -42,7 +42,7 @@ jobs:
 
   tests:
     name: Tests
-    runs-on: "blacksmith-4vcpu-ubuntu-2604"
+    runs-on: ${{ github.repository_owner == 'ibexa' && 'blacksmith-4vcpu-ubuntu-2604' || 'ubuntu-latest' }}
     timeout-minutes: 10
 
     strategy:
@@ -91,7 +91,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
           --tmpfs /var/lib/postgresql/data
-    runs-on: "blacksmith-4vcpu-ubuntu-2604"
+    runs-on: ${{ github.repository_owner == 'ibexa' && 'blacksmith-4vcpu-ubuntu-2604' || 'ubuntu-latest' }}
     timeout-minutes: 20
 
     strategy:
@@ -135,7 +135,7 @@ jobs:
 
     services:
       mysql:
-        image: ghcr.io/ibexa/core/mysql
+        image: ${{ github.repository_owner == 'ibexa' && 'ghcr.io/ibexa/core/mysql' || 'mysql:8.0' }}
         ports:
           - 3306/tcp
         env:
@@ -149,7 +149,7 @@ jobs:
           --health-timeout=5s
           --health-retries=5
           --tmpfs=/var/lib/mysql
-    runs-on: "blacksmith-4vcpu-ubuntu-2604"
+    runs-on: ${{ github.repository_owner == 'ibexa' && 'blacksmith-4vcpu-ubuntu-2604' || 'ubuntu-latest' }}
     timeout-minutes: 20
 
     strategy:
@@ -192,7 +192,7 @@ jobs:
     name: Notify Slack
     needs: [cs-fix, tests, integration-tests-postgres, integration-tests-mysql]
     if: always() && github.event_name == 'workflow_dispatch'
-    runs-on: "blacksmith-4vcpu-ubuntu-2604"
+    runs-on: ${{ github.repository_owner == 'ibexa' && 'blacksmith-4vcpu-ubuntu-2604' || 'ubuntu-latest' }}
     steps:
       - name: Determine overall result
         id: result

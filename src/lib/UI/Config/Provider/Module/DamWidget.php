@@ -12,9 +12,12 @@ use Ibexa\Bundle\Core\ApiLoader\Exception\InvalidSearchEngine;
 use Ibexa\Bundle\Core\ApiLoader\RepositoryConfigurationProvider;
 use Ibexa\Contracts\AdminUi\UI\Config\ProviderInterface;
 use Ibexa\Contracts\Core\Repository\ContentTypeService;
+use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\NameSchema\SchemaIdentifierExtractorInterface;
 use Ibexa\Contracts\Core\Repository\Values\ContentType\ContentType;
-use Ibexa\Core\Base\Exceptions\NotFoundException;
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * @phpstan-type TConfig array{
@@ -50,7 +53,7 @@ use Ibexa\Core\Base\Exceptions\NotFoundException;
  *     nameSchemaIdentifiers: array<string>
  * }
  */
-final class DamWidget implements ProviderInterface
+final class DamWidget implements ProviderInterface, ResetInterface
 {
     /** @phpstan-var TConfig */
     private array $config;
@@ -61,6 +64,11 @@ final class DamWidget implements ProviderInterface
 
     private SchemaIdentifierExtractorInterface $schemaIdentifierExtractor;
 
+    private LoggerInterface $logger;
+
+    /** @var array<string, array<string, true>> Missing content types that are in the log, by parameter */
+    private array $reportedContentTypes = [];
+
     /**
      * @phpstan-param TConfig $config
      */
@@ -68,12 +76,19 @@ final class DamWidget implements ProviderInterface
         array $config,
         ContentTypeService $contentTypeService,
         RepositoryConfigurationProvider $repositoryConfigurationProvider,
-        SchemaIdentifierExtractorInterface $schemaIdentifierExtractor
+        SchemaIdentifierExtractorInterface $schemaIdentifierExtractor,
+        ?LoggerInterface $logger = null
     ) {
         $this->config = $config;
         $this->contentTypeService = $contentTypeService;
         $this->repositoryConfigurationProvider = $repositoryConfigurationProvider;
         $this->schemaIdentifierExtractor = $schemaIdentifierExtractor;
+        $this->logger = $logger ?? new NullLogger();
+    }
+
+    public function reset(): void
+    {
+        $this->reportedContentTypes = [];
     }
 
     /**
@@ -81,8 +96,6 @@ final class DamWidget implements ProviderInterface
      *     image: TImageConfig,
      *     folder: TFolderConfig
      * }
-     *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
      */
     public function getConfig(): array
     {
@@ -94,8 +107,6 @@ final class DamWidget implements ProviderInterface
 
     /**
      * @phpstan-return TImageConfig
-     *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
      */
     private function getImageConfig(): array
     {
@@ -124,11 +135,14 @@ final class DamWidget implements ProviderInterface
         $fieldDefinitionIdentifiers = [];
 
         foreach ($this->config['image']['mappings'] as $contentTypeIdentifier => $mapping) {
+            $contentType = $this->findContentType($contentTypeIdentifier, 'ibexa.dam_widget.image.mappings');
+            if ($contentType === null) {
+                continue;
+            }
+
             $contentTypeIdentifiers[] = $contentTypeIdentifier;
             $fieldDefinitionIdentifiers[] = $mapping['imageFieldIdentifier'];
             $mappings[$contentTypeIdentifier] = $mapping;
-
-            $contentType = $this->loadContentType($contentTypeIdentifier);
             $mappings[$contentTypeIdentifier]['nameSchemaIdentifiers'] = $this->extractNameSchemaIdentifiers($contentType);
         }
 
@@ -141,27 +155,47 @@ final class DamWidget implements ProviderInterface
 
     /**
      * @phpstan-return TFolderConfig
-     *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
      */
     private function getFolderConfig(): array
     {
         $contentTypeIdentifier = $this->config['folder']['contentTypeIdentifier'];
+        $contentType = $this->findContentType(
+            $contentTypeIdentifier,
+            'ibexa.dam_widget.folder.content_type_identifier'
+        );
 
         return [
             'contentTypeIdentifier' => $contentTypeIdentifier,
-            'nameSchemaIdentifiers' => $this->extractNameSchemaIdentifiers(
-                $this->loadContentType($contentTypeIdentifier)
-            ),
+            'nameSchemaIdentifiers' => $contentType !== null
+                ? $this->extractNameSchemaIdentifiers($contentType)
+                : [],
         ];
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException
+     * Every page of the administration has this configuration, so a missing content type must not stop it.
      */
-    private function loadContentType(string $contentTypeIdentifier): ContentType
-    {
-        return $this->contentTypeService->loadContentTypeByIdentifier($contentTypeIdentifier);
+    private function findContentType(
+        string $contentTypeIdentifier,
+        string $parameterName
+    ): ?ContentType {
+        try {
+            return $this->contentTypeService->loadContentTypeByIdentifier($contentTypeIdentifier);
+        } catch (NotFoundException $e) {
+            if (!isset($this->reportedContentTypes[$parameterName][$contentTypeIdentifier])) {
+                $this->reportedContentTypes[$parameterName][$contentTypeIdentifier] = true;
+                $this->logger->warning(
+                    'There is no content type "{contentTypeIdentifier}", which the parameter "{parameterName}" names.',
+                    [
+                        'contentTypeIdentifier' => $contentTypeIdentifier,
+                        'parameterName' => $parameterName,
+                        'exception' => $e,
+                    ]
+                );
+            }
+
+            return null;
+        }
     }
 
     /**

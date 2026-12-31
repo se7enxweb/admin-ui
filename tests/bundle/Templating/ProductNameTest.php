@@ -21,8 +21,10 @@ final class ProductNameTest extends TestCase
     private const string RESOURCES = __DIR__ . '/../../../src/bundle/Resources/';
 
     #[DataProvider('provideTemplates')]
-    public function testTitleAndLogoNameTheProduct(string $template, string $title): void
-    {
+    public function testTitleAndLogoNameTheProduct(
+        string $template,
+        string $title
+    ): void {
         $source = (string)file_get_contents(self::RESOURCES . 'views/themes/admin/' . $template);
 
         self::assertStringContainsString($title, $source);

@@ -1,0 +1,33 @@
+{
+    "name": "se7enxweb/metadata-bundle",
+    "description": "Metadata bundle for Ibexa 4.x / Exponential Platform. Based on xrowmetadata extension for eZ Publish Legacy.",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "https://netgen.io"
+        },
+        {
+            "name": "xrow GmbH",
+            "homepage": "http://www.xrow.de"
+        }
+    ],
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.24"
+    },
+    "replace": {
+        "netgen/metadata-bundle": "self.version"
+    },
+    "autoload": {
+        "psr-4": { "Netgen\\Bundle\\MetadataBundle\\": "bundle/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Netgen\\Bundle\\MetadataBundle\\Tests\\": "tests/" }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-4.0.x": "4.0.x-dev"
+        }
+    }
+}

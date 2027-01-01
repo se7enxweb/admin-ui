@@ -1,0 +1,70 @@
+{
+    "name": "se7enxweb/layouts-ibexa",
+    "description": "Exponential Platform Layouts & Ibexa CMS integration",
+    "license": "GPL-2.0-only",
+    "type": "symfony-bundle",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "https://netgen.io"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "se7enxweb/layouts-core": "~1.4.16",
+        "netgen/content-browser-ibexa": "^1.4",
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1",
+        "se7enxweb/admin-ui": "^4.6.33.1",
+        "se7enxweb/http-cache": "^4.6.33.1",
+        "jean85/pretty-package-versions": "^1.6 || ^2.0"
+    },
+    "require-dev": {
+        "netgen/layouts-coding-standard": "^2.0",
+        "phpunit/phpunit": "^10.1",
+        "symfony/phpunit-bridge": "^5.4",
+        "symfony/var-dumper": "^5.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "matthiasnoback/symfony-dependency-injection-test": "^5.0",
+        "matthiasnoback/symfony-config-test": "^5.0",
+        "se7enxweb/tagsbundle": "^5.3.2"
+    },
+    "replace": {
+        "netgen/layouts-ibexa": "self.version"
+    },
+    "config": {
+        "allow-plugins": false
+    },
+    "suggest": {
+        "netgen/layouts-ibexa-site-api": "Integrate Exponential Platform Layouts with Ibexa CMS Site API to boost your site-building productivity with Ibexa CMS"
+    },
+    "scripts": {
+        "pre-command-run": "@putenv SYMFONY_DEPRECATIONS_HELPER=max[self]=0&quiet[]=indirect&quiet[]=other",
+        "test": "@php vendor/bin/phpunit --colors=always",
+        "coverage": "@php -dzend_extension=xdebug.so -dxdebug.mode=coverage vendor/bin/phpunit --coverage-html=coverage --colors=always",
+        "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi lib bundle",
+        "phpstan-tests": "@php vendor/bin/phpstan analyse -c phpstan.tests.neon --level=8 --ansi tests"
+    },
+    "autoload": {
+        "psr-4": {
+            "Netgen\\Layouts\\Ibexa\\": "lib/",
+            "Netgen\\Bundle\\LayoutsIbexaBundle\\": "bundle/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Netgen\\Layouts\\Tests\\": "vendor/se7enxweb/layouts-core/tests/lib/",
+            "Netgen\\Layouts\\Ibexa\\Tests\\": "tests/lib/",
+            "Netgen\\Bundle\\LayoutsIbexaBundle\\Tests\\": "tests/bundle/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "branch-alias": {
+            "dev-master": "1.4.x-dev"
+        }
+    }
+}

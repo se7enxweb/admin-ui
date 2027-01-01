@@ -1,0 +1,27 @@
+{
+    "name": "se7enxweb/richtext-datatype-bundle",
+    "description": "Rich text datatype bundle: lets Exponential Legacy edit and publish content with the rich text (ezrichtext) field type of Exponential Platform 4.6 (Ibexa OSS 4.6)",
+    "license": "GPL-2.0-only",
+    "type": "ezplatform-bundle",
+    "authors": [
+        {
+            "name": "Netgen",
+            "homepage": "http://www.netgenlabs.com"
+        },
+        {
+            "name": "7x",
+            "email": "info@se7enx.com"
+        }
+    ],
+    "require": {
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1",
+        "se7enxweb/fieldtype-richtext": "^4.6.33.1",
+        "se7enxweb/ngsymfonytools": "^4.0"
+    },
+    "replace": {
+        "netgen/richtext-datatype-bundle": "self.version"
+    },
+    "autoload": {
+        "psr-4": { "Netgen\\Bundle\\RichTextDataTypeBundle\\": "" }
+    }
+}

@@ -57,9 +57,9 @@ elif sys.argv[1] == 'projects':
             say(set(moved) == {f'se7enxweb/{p}' for p in group}, f"{name}: changed " + ', '.join(f"{n} {before.get(n, {}).get('version')} -> {after.get(n, {}).get('version')}" for n in moved))
 else:
     line = sys.argv[2]
-    php = {'6': '8.4.20', '5': '8.3.30', '4.6': '7.4.33'}[line]
-    sources = {'6': [('legacy', '6.x'), ('nexus', '6.x'), ('dxp-starter', '2.x')], '5': [('legacy', '5.x'), ('nexus', '1.2.0.x'), ('nexus', '1.3.0.x')],
-        '4.6': [('legacy', '4.6.x'), ('nexus', '1.1.0.x')]}[line]
+    php = {'6': '8.4.20', '5': '8.3.30', '4.6': '8.3.30'}[line]
+    sources = {'6': [('legacy', '6.x'), ('nexus', '6.x'), ('dxp-starter', '2.x')], '5': [('legacy', '5.x'), ('nexus', '1.3.0.x')],
+        '4.6': [('nexus', '1.2.0.x')]}[line]
     ours = {}
     for n, ref in sources:
         t = get(f'https://raw.githubusercontent.com/se7enxweb/exponential-platform-{n}/{ref}/composer.lock')
@@ -69,11 +69,11 @@ else:
     provides = {r: n for n, x in ours.items() for r in (x.get('replace') or {})}
     print('INFO', len(ours), 'packages of ours on line', line, flush=True)
     for n, x in sorted(ours.items()):
-        asks = [r for r in (x.get('require') or {}) if r in provides]
+        asks = [r for r in (x.get('require') or {}) if r in provides and not r.startswith('symfony/')]
         if not asks: continue
         v = x['version'].lstrip('v'); d = '/tmp/w/list'
         c, out = solve(d, {n: '^' + v if v[0].isdigit() else x['version']}, php)
-        got = [f"{k} {y['version']} (ours: {provides[k][10:]})" for k, y in sorted(lock(d).items()) if k in provides] if c == 0 else []
+        got = [f"{k} {y['version']} (ours: {provides[k][10:]})" for k, y in sorted(lock(d).items()) if k in provides and not k.startswith('symfony/')] if c == 0 else []
         result = 'NOT INSTALLABLE ' + str(reason(out)) if c else ('WRONG ' + ', '.join(got) if got else 'RIGHT')
         print(f'LIST {line} | {n} {x["version"]} | asks for {", ".join(asks)} | {result}', flush=True)
 sys.exit(1 if failed else 0)

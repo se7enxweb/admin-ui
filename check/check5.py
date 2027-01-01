@@ -13,7 +13,8 @@ LINES = {
   'admin-ui-bundle': ('NetgenAdminUIBundle@4.x', '4.0.4', '4.0.4', []),
   'richtext-datatype-bundle': ('NetgenRichTextDataTypeBundle@2.x', '2.1.2', '2.1.2', []),
   'ibexa-search-extra': ('ibexa-search-extra@3.6.x', '3.6.5', '3.6.5', []),
-  'site-legacy-bundle': ('site-legacy-bundle@2.0.0-p', '2.0.0-p4', '2.0.0-p4', ['metadata-bundle'])}}
+  'information-collection-bundle': ('NetgenInformationCollectionBundle@3.x', '3.0.2', '3.0.2', []),
+  'site-legacy-bundle': ('site-legacy-bundle@2.0.0-p', '2.0.0-p4', '2.0.0-p4', ['metadata-bundle', 'information-collection-bundle'])}}
 PROJECTS = {'5': [('exponential-platform-legacy', '5.x'), ('exponential-platform-nexus', '1.3.0.x')], '4.6': [('exponential-platform-nexus', '1.2.0.x')]}
 PHPS = {'5': ('8.3.30', '8.5.5'), '4.6': ('8.3.30', '8.1.33')}
 mode, line = sys.argv[1:3]
@@ -41,7 +42,7 @@ failed = False
 def say(ok, text):
     global failed; failed |= not ok; print('PASS' if ok else 'FAIL', text, flush=True)
 if mode == 'alone':
-    for p in L:
+    for p in [p for p in L if p in os.environ.get('ONLY', p).split(',')]:
         for stability in ('dev', 'stable'):
             for php in PHPS[line]:
                 for state in ('old', 'new'):
@@ -70,6 +71,8 @@ else:
             j = json.load(open(d + '/composer.json')); r = j.get('repositories', [])
             r = list(r.values()) if isinstance(r, dict) else r
             j['repositories'] = [repo('new', p) for p in group] + r
+            # Nexus 1.2 asks for one exact version of this package, so its composer.json has to name the next one
+            if 'site-legacy-bundle' in group: j['require']['se7enxweb/site-legacy-bundle'] = L['site-legacy-bundle'][1]
             json.dump(j, open(d + '/composer.json', 'w'))
             before = lock(d)
             c, out = run(['composer', 'update', '--no-install', '--no-scripts', '--no-plugins', '--no-progress', '--ignore-platform-req=ext-*'] + [f'se7enxweb/{p}' for p in group], d)

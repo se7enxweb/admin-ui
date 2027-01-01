@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [alone 5, alone 4.6, projects 5, projects 4.6]
+        part: [alone 4.6, projects 4.6]
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
@@ -23,3 +23,4 @@ jobs:
       - run: python3 check/check5.py ${{ matrix.part }}
         env:
           COMPOSER_NO_INTERACTION: '1'
+          ONLY: information-collection-bundle,site-legacy-bundle

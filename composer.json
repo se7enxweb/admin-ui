@@ -28,6 +28,7 @@
         "jms/translation-bundle": "^2.4",
         "knplabs/knp-menu-bundle": "^3.0",
         "mck89/peast": "^1.9",
+        "se7enxweb/admin-ui-assets": "^5.0.11.2",
         "se7enxweb/content-forms": "^5.0.11.1",
         "se7enxweb/design-engine": "^5.0.11.1",
         "se7enxweb/exponential-platform-dxp-core": "^5.1.4",

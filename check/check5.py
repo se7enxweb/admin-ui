@@ -60,6 +60,10 @@ else:
         have = {x['name'] for x in json.loads(text['composer.lock'])['packages']}
         mine = [p for p in L if f'se7enxweb/{p}' in have]
         print('INFO', name, ref, 'contains', mine, flush=True)
+        d = '/tmp/w/today'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+        for f in text: open(f'{d}/{f}', 'w').write(text[f])
+        c, out = run(['composer', 'install', '--dry-run', '--no-scripts', '--no-plugins', '--no-progress', '--ignore-platform-req=ext-*'], d)
+        say(c == 0 and open(f'{d}/composer.lock').read() == text['composer.lock'], f'{name} {ref}: composer install from the lock file of today, ' + ' | '.join(l.strip() for l in out.splitlines() if 'Package operations' in l or 'xmltext' in l or 'lock file' in l) + ('' if c == 0 else out[-900:]))
         for group in [[p] for p in mine] + [mine]:
             d = '/tmp/w/project'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
             for f in text: open(f'{d}/{f}', 'w').write(text[f])

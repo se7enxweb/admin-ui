@@ -1,0 +1,25 @@
+name: Own names
+on:
+  push:
+    branches: [own-names-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [alone, projects, list 6, list 5, list 4.6]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+      - run: python3 check/check.py ${{ matrix.part }}
+        env:
+          COMPOSER_NO_INTERACTION: '1'

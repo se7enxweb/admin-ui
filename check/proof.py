@@ -1,0 +1,67 @@
+"""proof.py information-collection|richtext-5|template-7.4|template-8.0|template-8.1
+Packages installed from exactly the commits of the pull requests. Ends red at the first thing that is not as expected."""
+import json, os, shutil, subprocess, sys, urllib.request
+HEADS = {  # package: repository, commit, version it stands for
+ 'information-collection-bundle': ('NetgenInformationCollectionBundle', 'b67b6fd3da158db3d16553a498f9a29df4713ff0', '3.0.2'),
+ 'richtext-datatype-bundle': ('NetgenRichTextDataTypeBundle', '4f7a0a0c69cc9037b63e23a49d5514702f2ef6b0', '5.0.3'),
+ 'legacy-bridge': ('LegacyBridge', '029c708427810c6f361df9c63baf96d5a3e536aa', '5.0.19')}
+part = sys.argv[1]
+def run(cmd, d):
+    r = subprocess.run(cmd, cwd=d, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+def fresh(d):
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d); return d
+def head(p):
+    r, sha, v = HEADS[p]; d = f'/tmp/heads/{p}'
+    if not os.path.isdir(d):
+        os.makedirs(d)
+        for c in (['git', 'init', '-q'], ['git', 'fetch', '-q', '--depth', '1', f'https://github.com/se7enxweb/{r}.git', sha], ['git', 'checkout', '-q', 'FETCH_HEAD']):
+            subprocess.run(c, cwd=d, check=True)
+        got = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=d, capture_output=True, text=True).stdout.strip()
+        assert got == sha; print('     ', p, 'from commit', got, flush=True)
+    return {'type': 'path', 'url': d, 'options': {'symlink': False, 'versions': {f'se7enxweb/{p}': v}}}
+def lock(d):
+    return {x['name']: x for k in ('packages', 'packages-dev') for x in json.load(open(d + '/composer.lock')).get(k) or []}
+def upstream(ps):
+    ours = {r for n, x in ps.items() if n.startswith('se7enxweb/') for r in x.get('replace') or {}}
+    return [f"{n} {x['version']}" for n, x in sorted(ps.items()) if n.startswith(('ibexa/', 'ezsystems/')) or n in ours]
+failed = False
+def say(ok, text):
+    global failed; failed |= not ok; print('PASS' if ok else 'FAIL', text, flush=True)
+def alone(p, others, stabilities):
+    for s in stabilities:
+        d = fresh(f'/tmp/w/{s}')
+        json.dump({'name': 'check/check', 'require': {f'se7enxweb/{p}': HEADS[p][2]}, 'repositories': [head(q) for q in [p] + others], 'minimum-stability': s, 'prefer-stable': True,
+            'config': {'platform': {'php': '8.3.30'}, 'allow-plugins': False}}, open(d + '/composer.json', 'w'))
+        c, out = run(['composer', 'update', '--no-progress', '--no-scripts', '--ignore-platform-req=ext-*'], d)
+        say(c == 0 and not upstream(lock(d)), f'{p} added alone on PHP 8.3, minimum-stability {s}: ' + (out[-1500:] if c else f'installed, from upstream: {upstream(lock(d))}'))
+def locked(p, name, ref, others=()):
+    d = fresh('/tmp/w/lock')
+    for f in ('composer.json', 'composer.lock'):
+        open(f'{d}/{f}', 'w').write(urllib.request.urlopen(f'https://raw.githubusercontent.com/se7enxweb/{name}/{ref}/{f}', timeout=30).read().decode())
+    j = json.load(open(d + '/composer.json')); r = j.get('repositories', []); r = list(r.values()) if isinstance(r, dict) else r
+    j['repositories'] = [head(p)] + r; json.dump(j, open(d + '/composer.json', 'w')); before = lock(d)
+    c, out = run(['composer', 'update', f'se7enxweb/{p}', '--no-install', '--no-scripts', '--no-plugins', '--no-progress', '--ignore-platform-req=ext-*'], d)
+    if c: say(False, f'{name} {ref}: {out[-1500:]}'); return
+    after = lock(d); key = lambda x: (x.get('version'), (x.get('source') or x.get('dist') or {}).get('reference'))
+    moved = [n for n in sorted(before.keys() | after.keys()) if key(before.get(n, {})) != key(after.get(n, {}))]
+    say(moved == [f'se7enxweb/{p}'], f"{name} {ref}, lock file: changed " + ', '.join(f"{n} {before.get(n, {}).get('version')} -> {after.get(n, {}).get('version')}" for n in moved))
+if part == 'information-collection':
+    alone('information-collection-bundle', [], ('stable', 'dev')); locked('information-collection-bundle', 'exponential-platform-nexus', '1.2.0.x')
+elif part == 'richtext-5':
+    alone('richtext-datatype-bundle', ['legacy-bridge'], ('dev',)); locked('richtext-datatype-bundle', 'exponential-platform-legacy', '5.x')
+else:
+    php = {'7.4': '7.4.33', '8.0': '8.0.30', '8.1': '8.1.33'}[part.split('-')[1]]
+    text = urllib.request.urlopen('https://raw.githubusercontent.com/se7enxweb/exponential-platform-legacy/4.6.x/composer.json', timeout=30).read().decode(); got = {}
+    for state in ('today', 'changed'):
+        d = fresh('/tmp/w/template'); j = json.loads(text); j.setdefault('config', {})['platform'] = {'php': php}
+        if state == 'changed': j['repositories'] = [head('information-collection-bundle')]
+        json.dump(j, open(d + '/composer.json', 'w'))
+        c, out = run(['composer', 'update', '--no-install', '--no-scripts', '--no-plugins', '--no-progress', '--ignore-platform-req=ext-*'], d)
+        if c: say(False, f'Legacy 4.6.x template on PHP {php}, {state}: not installable {out[-2500:]}'); continue
+        got[state] = {n: x['version'] for n, x in lock(d).items()}
+        print('      ', state, {n: v for n, v in got[state].items() if 'information-collection' in n or 'layouts-ibexa' in n or 'admin-ui' in n or n.endswith(('/jwt', 'email-validator', 'metadata-bundle'))}, len(got[state]), 'packages', flush=True)
+    if len(got) == 2:
+        a, b = got['today'], got['changed']; diff = {n: (a.get(n), b.get(n)) for n in sorted(a.keys() | b.keys()) if a.get(n) != b.get(n)}
+        say(set(diff) == {'se7enxweb/information-collection-bundle'}, f'Legacy 4.6.x template on PHP {php}: installable before and after, only this differs: {diff}')
+sys.exit(failed)

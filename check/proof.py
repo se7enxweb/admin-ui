@@ -5,6 +5,7 @@ HEADS = {  # package: repository, commit, version it stands for
  'information-collection-bundle': ('NetgenInformationCollectionBundle', 'b67b6fd3da158db3d16553a498f9a29df4713ff0', '3.0.2'),
  'richtext-datatype-bundle': ('NetgenRichTextDataTypeBundle', '4f7a0a0c69cc9037b63e23a49d5514702f2ef6b0', '5.0.3'),
  'site-bundle': ('site-bundle', 'da370607f5cb1ecfbf809fad6920810de82a6c03', '3.4.0.1'),
+ 'tagsbundle': ('TagsBundle', 'fef6eff95bea064b08ef1b3e3925de19397130d9', '5.3.5'),
  'legacy-bridge': ('LegacyBridge', '029c708427810c6f361df9c63baf96d5a3e536aa', '5.0.19')}
 part = sys.argv[1]
 if part == 'richtext-2':
@@ -62,26 +63,29 @@ elif part == 'site-bundle':
     def project(d, php, require, repos):
         json.dump({'name': 'check/check', 'require': require, 'repositories': repos, 'config': {'platform': {'php': php}, 'allow-plugins': False}}, open(d + '/composer.json', 'w'))
     def have(d): return lock(d)[N]['version'], upstream(lock(d))
-    for php in ('8.1.33', '8.2.30', '8.3.30', '8.4.16', '8.5.1'):
-        for c in ('^3.0', '^3.4'):
-            for state, repos in (('today', []), ('with 3.4.0.1', [offer])):
-                d = fresh('/tmp/w/new'); project(d, php, {N: c}, repos)
-                code, out = run(['composer', 'update', '--no-install'] + flags, d)
-                text = f'new project, {c}, PHP {php}, {state}: ' + ('not installable ' + out[-900:] if code else str(have(d)))
-                if state == 'today' or php.startswith('8.1'): print('     ', text, flush=True)
-                else: say(code == 0 and have(d) == ('3.4.0.1', []), text)
-    d = fresh('/tmp/w/real'); project(d, '8.3.30', {N: '^3.4'}, [offer])
-    code, out = run(['composer', 'update'] + flags, d); say(code == 0, 'really installed on PHP 8.3 ' + (out[-900:] if code else ''))
-    for base in ({}, {'ibexa/oss': '^4.6'}):
-        for cmd in ([N], [N, '-W'], []):
-            d = fresh('/tmp/w/old'); project(d, '8.3.30', {**base, N: '3.4.0'}, [])
-            code, out = run(['composer', 'update', '--no-install'] + flags, d)
-            if code: print('      project on 3.4.0', base, 'is not installable today', out[-1200:], flush=True); break
-            before = lock(d); project(d, '8.3.30', {**base, N: '^3.4'}, [offer])
-            code, out = run(['composer', 'update'] + cmd + ['--no-install'] + flags, d)
-            if code: print('      project on 3.4.0', base, 'update', cmd, 'refused', out[-900:], flush=True); continue
-            after = lock(d)
-            print('      project on 3.4.0', base, 'update', cmd, '->', have(d), 'gone', sorted(before.keys() - after.keys()), 'new', sorted(after.keys() - before.keys()), flush=True)
+    tags = head('tagsbundle')
+    for php in ('8.2.30', '8.3.30', '8.4.16', '8.5.1'):
+        d = fresh('/tmp/w/new'); project(d, php, {N: '^3.0'}, [offer, tags])
+        code, out = run(['composer', 'update', '--no-install'] + flags, d)
+        say(code == 0 and have(d) == ('3.4.0.1', []), f'new project, ^3.0, PHP {php}, tags bundle from branch 5.3: ' + (out[-900:] if code else str(have(d))))
+    for cmd in ([N], [N, '-w'], [N, '-W'], []):
+        d = fresh('/tmp/w/old'); project(d, '8.3.30', {N: '^3.0'}, [])
+        code, out = run(['composer', 'update', '--no-install'] + flags, d); assert code == 0, out[-1500:]
+        before = lock(d); assert before[N]['version'] == '3.4.0'
+        project(d, '8.3.30', {N: '^3.0'}, [offer])
+        code, out = run(['composer', 'update'] + cmd + ['--no-install'] + flags, d)
+        after = lock(d); text = f'installed with 3.4.0, then composer update {" ".join(cmd)}: '
+        text += ('refused ' + out[-1200:]) if code else f'{have(d)}\n        gone {sorted(before.keys() - after.keys())}\n        new {sorted(after.keys() - before.keys())}'
+        # the released tags bundle v5.3.4 still asks for ibexa/solr
+        if '-W' in cmd or not cmd: say(code == 0 and have(d)[0] == '3.4.0.1' and all(x.startswith('ibexa/solr ') for x in have(d)[1]), text)
+        else: print('     ', text, flush=True)
+elif part == 'site-bundle-5.1':
+    HEADS['site-bundle'] = ('site-bundle', '1a5ec66ac0d5fd1b593561f74871c0aefed7f15a', '5.1.4'); N = 'se7enxweb/site-bundle'
+    for php in ('8.4.16', '8.5.1'):
+        d = fresh('/tmp/w/new')
+        json.dump({'name': 'check/check', 'require': {N: '5.1.4'}, 'repositories': [head('site-bundle')], 'config': {'platform': {'php': php}, 'allow-plugins': False}}, open(d + '/composer.json', 'w'))
+        code, out = run(['composer', 'update', '--no-install', '--no-scripts', '--no-plugins', '--no-progress', '--ignore-platform-req=ext-*'], d)
+        say(code == 0 and '/content-forms' not in ' '.join(upstream(lock(d))), f'site-bundle 5.1.4 added alone on PHP {php}: ' + (out[-1500:] if code else f'installable, from upstream: {upstream(lock(d))}'))
 else:
     php = {'7.4': '7.4.33', '8.0': '8.0.30', '8.1': '8.1.33'}[part.split('-')[1]]
     text = urllib.request.urlopen('https://raw.githubusercontent.com/se7enxweb/exponential-platform-legacy/4.6.x/composer.json', timeout=30).read().decode(); got = {}

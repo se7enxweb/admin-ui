@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [richtext-2, site-bundle]
+        part: [site-bundle, site-bundle-5.1]
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2

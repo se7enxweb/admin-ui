@@ -66,7 +66,11 @@ final class ContentTranslateViewFilterTest extends TestCase
         $resolved = [];
         $formFactory = $this->createMock(FormFactoryInterface::class);
         $formFactory->expects(self::once())->method('create')->willReturnCallback(
-            static function (string $type, mixed $data, array $options) use (&$resolved, $form): FormInterface {
+            static function (
+                string $type,
+                mixed $data,
+                array $options
+            ) use (&$resolved, $form): FormInterface {
                 self::assertSame(ContentEditType::class, $type);
                 $resolver = new OptionsResolver();
                 (new BaseContentType())->configureOptions($resolver);

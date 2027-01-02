@@ -141,6 +141,7 @@ class ContentTranslateViewFilter implements EventSubscriberInterface
                 'mainLanguageCode' => $content->getContentInfo()->getMainLanguageCode(),
                 'content' => $content,
                 'contentUpdateStruct' => $contentUpdate,
+                'struct' => $contentUpdate,
                 'drafts_enabled' => true,
             ]
         );

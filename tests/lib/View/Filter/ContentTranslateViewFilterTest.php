@@ -23,7 +23,6 @@ use Ibexa\Core\Repository\Values\Content\Content;
 use Ibexa\Core\Repository\Values\Content\VersionInfo;
 use Ibexa\Core\Repository\Values\ContentType\ContentType;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinitionCollection;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
@@ -43,8 +42,9 @@ final class ContentTranslateViewFilterTest extends TestCase
 
     /**
      * The options are resolved by the form types themselves, so a missing required option fails here too.
+     *
+     * @dataProvider provideBaseLanguages
      */
-    #[DataProvider('provideBaseLanguages')]
     public function testFormIsCreatedWithAllRequiredOptions(?string $baseLanguageCode): void
     {
         $contentType = new ContentType(['id' => 2, 'fieldDefinitions' => new FieldDefinitionCollection()]);
@@ -66,7 +66,11 @@ final class ContentTranslateViewFilterTest extends TestCase
         $resolved = [];
         $formFactory = $this->createMock(FormFactoryInterface::class);
         $formFactory->expects(self::once())->method('create')->willReturnCallback(
-            static function (string $type, mixed $data, array $options) use (&$resolved, $form): FormInterface {
+            static function (
+                string $type,
+                mixed $data,
+                array $options
+            ) use (&$resolved, $form): FormInterface {
                 self::assertSame(ContentEditType::class, $type);
                 $resolver = new OptionsResolver();
                 (new BaseContentType())->configureOptions($resolver);
